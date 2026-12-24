@@ -1,0 +1,4 @@
+*.mp4 binary
+*.part0 binary
+*.part1 binary
+web/data/index.bin binary
