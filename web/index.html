@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tìm khoảnh khắc trong video bằng tiếng Việt</title>
+<meta name="description" content="Gõ một câu mô tả, nhảy tới đúng đoạn trong video. Chạy hoàn toàn trong trình duyệt.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="wrap">
+  <h1>Tả một cảnh, nhảy tới đúng đoạn</h1>
+  <p>Gõ tiếng Việt để tìm trong <span id="count">kho video</span>. Mọi phép tính chạy ngay trên máy bạn.</p>
+  <form id="form" role="search">
+    <input id="q" type="search" aria-label="Mô tả cảnh cần tìm" placeholder="ví dụ: thác nước đổ trắng xóa" autocomplete="off" required>
+    <button id="go" type="submit">Tìm</button>
+  </form>
+  <div class="examples" id="examples" aria-label="Câu mẫu"></div>
+  <p id="status" role="status"></p>
+</header>
+<main class="wrap">
+  <div>
+    <video id="player" controls muted playsinline preload="metadata"></video>
+    <canvas id="timeline" tabindex="0" role="slider" aria-label="Dải thời gian, cột cao là giây khớp hơn. Bấm để nhảy tới, mũi tên để lùi hoặc tiến 5 giây."></canvas>
+    <div class="times"><span id="now">0:00</span><span id="end">0:00</span></div>
+    <h2 id="title"></h2>
+    <p id="span"></p>
+  </div>
+  <div>
+    <p id="empty">Đoạn tìm được hiện ở đây, kèm giây bắt đầu và giây kết thúc.</p>
+    <ul id="results"></ul>
+  </div>
+</main>
+<div class="wrap">
+  <section>
+    <h2>Thử với video của bạn</h2>
+    <p>Trình duyệt lấy một khung mỗi 4 giây rồi tính ngay trên máy; tệp không được gửi đi đâu. Lần đầu tải thêm khoảng 95 MB, video tối đa 10 phút.</p>
+    <p class="pick"><input id="own" type="file" accept="video/*"><label for="own">Chọn video từ máy</label></p>
+    <p id="own-status" role="status"></p>
+  </section>
+  <section id="measured">
+    <h2>Đã đo được gì</h2>
+    <p>Một đoạn được tính là đúng khi phần chung với mốc thật bằng ít nhất nửa phần gộp của hai đoạn (IoU 0,5). Trong ngoặc là khoảng tin cậy 95%.</p>
+    <div class="scroll"><table id="t-bench"></table></div>
+    <p id="n-bench"></p>
+    <div class="scroll"><table id="t-site"></table></div>
+    <p id="n-site"></p>
+  </section>
+  <section>
+    <h2>Giới hạn</h2>
+    <ul>
+      <li>Mô hình chỉ nhìn từng khung hình: không nghe tiếng, không hiểu thứ tự hành động.</li>
+      <li>Luôn có kết quả, kể cả khi không video nào có cảnh bạn tả.</li>
+      <li>Mỗi 4 giây mới có một khung, nên mốc giây lệch vài giây là bình thường.</li>
+      <li>Có hai câu mẫu ra sai ở hạng 1 và được giữ nguyên: “voi con nằm nghỉ” ra một đoạn đường phố, “tên lửa rời bệ phóng trong đêm” ra một vụ phóng lúc trời mờ, không phải vụ phóng ban đêm.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Nguồn video</h2>
+    <div class="scroll"><table class="credits"><thead><tr><th>Tệp trên Wikimedia Commons</th><th>Tác giả</th><th>Giấy phép</th><th>Đã sửa</th></tr></thead><tbody id="credits"></tbody></table></div>
+  </section>
+  <footer>Mô hình SigLIP 2 base (Google, Apache-2.0), bản ONNX của onnx-community, đã cắt bảng từ còn chữ Latin. Phông Be Vietnam Pro và Chivo Mono (OFL). <a href="https://github.com/tranlynhathao/VN-Video-Moment-Search">Mã nguồn và cách đo</a>.</footer>
+</div>
+<script type="module" src="app.js"></script>
+<script type="module" src="lib/measured.js"></script>
+</body>
+</html>
