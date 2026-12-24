@@ -1,0 +1,445 @@
+{
+ "labelling": "Một lượt gán từ tờ ảnh (một khung mỗi 4 giây), viết trước khi chạy mô hình trên kho này; chưa có người kiểm lại. Sai số mốc khoảng 4 giây.",
+ "queries": [
+  {
+   "video": "shibuya",
+   "query": "đám đông băng qua ngã tư lớn lúc chập tối",
+   "gold": [
+    [
+     32.0,
+     80.0
+    ]
+   ]
+  },
+  {
+   "video": "shibuya",
+   "query": "xe buýt và ô tô chạy qua ngã tư, vạch qua đường còn vắng người",
+   "gold": [
+    [
+     0.0,
+     28.0
+    ]
+   ]
+  },
+  {
+   "video": "bridge",
+   "query": "xe buýt màu xanh trắng đỗ sát vỉa hè phủ tuyết",
+   "gold": [
+    [
+     50.0,
+     63.0
+    ]
+   ]
+  },
+  {
+   "video": "bridge",
+   "query": "đống tuyết lớn bên lề đường",
+   "gold": [
+    [
+     16.0,
+     28.0
+    ]
+   ]
+  },
+  {
+   "video": "bridge",
+   "query": "thùng rác gắn trên cột giữa trời tuyết",
+   "gold": [
+    [
+     8.0,
+     12.0
+    ],
+    [
+     28.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "crossing",
+   "query": "biển hướng dẫn bấm nút để sang đường",
+   "gold": [
+    [
+     4.0,
+     40.0
+    ],
+    [
+     52.0,
+     128.0
+    ],
+    [
+     148.0,
+     164.0
+    ]
+   ]
+  },
+  {
+   "video": "crossing",
+   "query": "xe bán tải màu trắng trên đường phố",
+   "gold": [
+    [
+     44.0,
+     48.0
+    ]
+   ]
+  },
+  {
+   "video": "crossing",
+   "query": "người đi bộ băng qua vạch kẻ đường dưới trời nắng",
+   "gold": [
+    [
+     136.0,
+     148.0
+    ]
+   ]
+  },
+  {
+   "video": "pottery",
+   "query": "người thợ nhào cục đất sét, chưa thành hình nồi",
+   "gold": [
+    [
+     0.0,
+     48.0
+    ]
+   ]
+  },
+  {
+   "video": "pottery",
+   "query": "chiếc nồi đất đã thành hình, miệng tròn rộng",
+   "gold": [
+    [
+     200.0,
+     240.0
+    ]
+   ]
+  },
+  {
+   "video": "eggcake",
+   "query": "đổ trứng trộn rau vào chảo",
+   "gold": [
+    [
+     20.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "video": "eggcake",
+   "query": "chiếc bánh trứng chín vàng trong chảo",
+   "gold": [
+    [
+     36.0,
+     92.0
+    ]
+   ]
+  },
+  {
+   "video": "eggcake",
+   "query": "chảo thịt viên sốt đỏ",
+   "gold": [
+    [
+     160.0,
+     222.0
+    ]
+   ]
+  },
+  {
+   "video": "eggcake",
+   "query": "đĩa rau xanh đặt cạnh bếp",
+   "gold": [
+    [
+     168.0,
+     204.0
+    ]
+   ]
+  },
+  {
+   "video": "harvest",
+   "query": "máy gặt đang thu hoạch gần rừng cây",
+   "gold": [
+    [
+     4.0,
+     64.0
+    ]
+   ]
+  },
+  {
+   "video": "harvest",
+   "query": "máy kéo kéo rơ moóc chạy trên ruộng dưới trời nhiều mây",
+   "gold": [
+    [
+     64.0,
+     100.0
+    ]
+   ]
+  },
+  {
+   "video": "harvest",
+   "query": "cánh đồng nhìn từ trên cao với con đường đất chạy chéo",
+   "gold": [
+    [
+     108.0,
+     131.0
+    ]
+   ]
+  },
+  {
+   "video": "snow",
+   "query": "công nhân mặc áo phản quang lắp xích vào bánh xe",
+   "gold": [
+    [
+     16.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "video": "snow",
+   "query": "bên trong buồng lái xe dọn tuyết",
+   "gold": [
+    [
+     56.0,
+     92.0
+    ]
+   ]
+  },
+  {
+   "video": "snow",
+   "query": "xe thổi tuyết phun tuyết lên cao",
+   "gold": [
+    [
+     120.0,
+     134.0
+    ]
+   ]
+  },
+  {
+   "video": "snow",
+   "query": "bánh xe màu vàng quấn xích",
+   "gold": [
+    [
+     136.0,
+     140.0
+    ]
+   ]
+  },
+  {
+   "video": "artemis",
+   "query": "tên lửa đứng trên bệ phóng trong đêm trước khi cất cánh",
+   "gold": [
+    [
+     0.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "artemis",
+   "query": "lửa sáng rực khi tên lửa rời bệ lúc ban đêm",
+   "gold": [
+    [
+     40.0,
+     72.0
+    ]
+   ]
+  },
+  {
+   "video": "artemis",
+   "query": "cột khói còn lại sau khi tên lửa đã bay đi",
+   "gold": [
+    [
+     80.0,
+     112.0
+    ]
+   ]
+  },
+  {
+   "video": "antares",
+   "query": "tên lửa phóng lên dưới bầu trời nhiều mây",
+   "gold": [
+    [
+     8.0,
+     24.0
+    ],
+    [
+     192.0,
+     212.0
+    ]
+   ]
+  },
+  {
+   "video": "antares",
+   "query": "bệ phóng chìm trong lửa và khói nhìn cận cảnh",
+   "gold": [
+    [
+     100.0,
+     112.0
+    ]
+   ]
+  },
+  {
+   "video": "antares",
+   "query": "tên lửa đứng trong sương mù mờ đục",
+   "gold": [
+    [
+     112.0,
+     182.0
+    ]
+   ]
+  },
+  {
+   "video": "station",
+   "query": "phi hành gia mặc bộ đồ du hành ngoài không gian",
+   "gold": [
+    [
+     44.0,
+     48.0
+    ]
+   ]
+  },
+  {
+   "video": "station",
+   "query": "xoáy bão nhìn từ vũ trụ",
+   "gold": [
+    [
+     40.0,
+     44.0
+    ]
+   ]
+  },
+  {
+   "video": "workout",
+   "query": "phi hành gia tập thể dục trong trạm vũ trụ",
+   "gold": [
+    [
+     40.0,
+     112.0
+    ]
+   ]
+  },
+  {
+   "video": "whale",
+   "query": "cá voi mẹ và con bơi, nhìn từ trên cao",
+   "gold": [
+    [
+     28.0,
+     44.0
+    ],
+    [
+     52.0,
+     64.0
+    ],
+    [
+     72.0,
+     100.0
+    ],
+    [
+     120.0,
+     136.0
+    ]
+   ]
+  },
+  {
+   "video": "quay",
+   "query": "nhà hát con sò bên bến cảng có nhiều thuyền",
+   "gold": [
+    [
+     0.0,
+     144.0
+    ]
+   ]
+  },
+  {
+   "video": "dogs",
+   "query": "mấy con chó đùa giỡn vờn nhau",
+   "gold": [
+    [
+     84.0,
+     108.0
+    ]
+   ]
+  },
+  {
+   "video": "dogs",
+   "query": "con suối với những tảng đá lớn",
+   "gold": [
+    [
+     0.0,
+     16.0
+    ]
+   ]
+  },
+  {
+   "video": "elephant",
+   "query": "voi con nằm nghỉ trên đất đỏ",
+   "gold": [
+    [
+     0.0,
+     12.0
+    ],
+    [
+     16.0,
+     28.0
+    ],
+    [
+     36.0,
+     46.0
+    ]
+   ]
+  },
+  {
+   "video": "train",
+   "query": "tàu khách sọc tím tiến vào sân ga",
+   "gold": [
+    [
+     0.0,
+     56.0
+    ]
+   ]
+  },
+  {
+   "video": "train",
+   "query": "đầu máy tàu hàng màu vàng và đen",
+   "gold": [
+    [
+     140.0,
+     174.0
+    ]
+   ]
+  },
+  {
+   "video": "falls",
+   "query": "thác nước đổ trắng xóa",
+   "gold": [
+    [
+     40.0,
+     124.0
+    ]
+   ]
+  },
+  {
+   "video": "falls",
+   "query": "dòng sông nước nâu chảy giữa rừng nhìn từ trên cao",
+   "gold": [
+    [
+     16.0,
+     36.0
+    ],
+    [
+     124.0,
+     140.0
+    ]
+   ]
+  },
+  {
+   "video": "quay",
+   "query": "bến cảng nhìn từ trên cao với các vệt sóng sau tàu thuyền",
+   "gold": [
+    [
+     0.0,
+     144.0
+    ]
+   ]
+  }
+ ]
+}

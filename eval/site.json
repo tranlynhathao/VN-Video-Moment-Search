@@ -1,0 +1,283 @@
+{
+ "queries": 40,
+ "videos": 17,
+ "labelling": "Một lượt gán từ tờ ảnh (một khung mỗi 4 giây), viết trước khi chạy mô hình trên kho này; chưa có người kiểm lại. Sai số mốc khoảng 4 giây.",
+ "results": {
+  "video@1": [
+   0.75,
+   0.6,
+   0.875
+  ],
+  "video@5": [
+   0.9,
+   0.8,
+   0.975
+  ],
+  "R1@0.5": [
+   0.3,
+   0.15,
+   0.45
+  ],
+  "R5@0.5": [
+   0.45,
+   0.3,
+   0.6
+  ],
+  "start_inside@1": [
+   0.425,
+   0.275,
+   0.575
+  ]
+ },
+ "random_scores": {
+  "video@1": 0.061,
+  "video@5": 0.268,
+  "R1@0.5": 0.004,
+  "R5@0.5": 0.011,
+  "start_inside@1": 0.02
+ },
+ "start_error_median_s_when_video_right": 7.0,
+ "n_video_right": 30,
+ "per_query": [
+  {
+   "query": "đám đông băng qua ngã tư lớn lúc chập tối",
+   "video": "shibuya",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "xe buýt và ô tô chạy qua ngã tư, vạch qua đường còn vắng người",
+   "video": "shibuya",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "xe buýt màu xanh trắng đỗ sát vỉa hè phủ tuyết",
+   "video": "bridge",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "đống tuyết lớn bên lề đường",
+   "video": "bridge",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "thùng rác gắn trên cột giữa trời tuyết",
+   "video": "bridge",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "biển hướng dẫn bấm nút để sang đường",
+   "video": "crossing",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "xe bán tải màu trắng trên đường phố",
+   "video": "crossing",
+   "video_at_1": false,
+   "moment_at_1": false
+  },
+  {
+   "query": "người đi bộ băng qua vạch kẻ đường dưới trời nắng",
+   "video": "crossing",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "người thợ nhào cục đất sét, chưa thành hình nồi",
+   "video": "pottery",
+   "video_at_1": false,
+   "moment_at_1": false
+  },
+  {
+   "query": "chiếc nồi đất đã thành hình, miệng tròn rộng",
+   "video": "pottery",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "đổ trứng trộn rau vào chảo",
+   "video": "eggcake",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "chiếc bánh trứng chín vàng trong chảo",
+   "video": "eggcake",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "chảo thịt viên sốt đỏ",
+   "video": "eggcake",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "đĩa rau xanh đặt cạnh bếp",
+   "video": "eggcake",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "máy gặt đang thu hoạch gần rừng cây",
+   "video": "harvest",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "máy kéo kéo rơ moóc chạy trên ruộng dưới trời nhiều mây",
+   "video": "harvest",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "cánh đồng nhìn từ trên cao với con đường đất chạy chéo",
+   "video": "harvest",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "công nhân mặc áo phản quang lắp xích vào bánh xe",
+   "video": "snow",
+   "video_at_1": false,
+   "moment_at_1": false
+  },
+  {
+   "query": "bên trong buồng lái xe dọn tuyết",
+   "video": "snow",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "xe thổi tuyết phun tuyết lên cao",
+   "video": "snow",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "bánh xe màu vàng quấn xích",
+   "video": "snow",
+   "video_at_1": false,
+   "moment_at_1": false
+  },
+  {
+   "query": "tên lửa đứng trên bệ phóng trong đêm trước khi cất cánh",
+   "video": "artemis",
+   "video_at_1": false,
+   "moment_at_1": false
+  },
+  {
+   "query": "lửa sáng rực khi tên lửa rời bệ lúc ban đêm",
+   "video": "artemis",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "cột khói còn lại sau khi tên lửa đã bay đi",
+   "video": "artemis",
+   "video_at_1": false,
+   "moment_at_1": false
+  },
+  {
+   "query": "tên lửa phóng lên dưới bầu trời nhiều mây",
+   "video": "antares",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "bệ phóng chìm trong lửa và khói nhìn cận cảnh",
+   "video": "antares",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "tên lửa đứng trong sương mù mờ đục",
+   "video": "antares",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "phi hành gia mặc bộ đồ du hành ngoài không gian",
+   "video": "station",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "xoáy bão nhìn từ vũ trụ",
+   "video": "station",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "phi hành gia tập thể dục trong trạm vũ trụ",
+   "video": "workout",
+   "video_at_1": false,
+   "moment_at_1": false
+  },
+  {
+   "query": "cá voi mẹ và con bơi, nhìn từ trên cao",
+   "video": "whale",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "nhà hát con sò bên bến cảng có nhiều thuyền",
+   "video": "quay",
+   "video_at_1": false,
+   "moment_at_1": false
+  },
+  {
+   "query": "mấy con chó đùa giỡn vờn nhau",
+   "video": "dogs",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "con suối với những tảng đá lớn",
+   "video": "dogs",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "voi con nằm nghỉ trên đất đỏ",
+   "video": "elephant",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "tàu khách sọc tím tiến vào sân ga",
+   "video": "train",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "đầu máy tàu hàng màu vàng và đen",
+   "video": "train",
+   "video_at_1": false,
+   "moment_at_1": false
+  },
+  {
+   "query": "thác nước đổ trắng xóa",
+   "video": "falls",
+   "video_at_1": true,
+   "moment_at_1": false
+  },
+  {
+   "query": "dòng sông nước nâu chảy giữa rừng nhìn từ trên cao",
+   "video": "falls",
+   "video_at_1": true,
+   "moment_at_1": true
+  },
+  {
+   "query": "bến cảng nhìn từ trên cao với các vệt sóng sau tàu thuyền",
+   "video": "quay",
+   "video_at_1": false,
+   "moment_at_1": false
+  }
+ ]
+}
