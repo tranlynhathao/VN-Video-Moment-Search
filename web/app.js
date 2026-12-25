@@ -1,12 +1,14 @@
 import { search, uniformKeyframes, budgetFor } from "./lib/moments.js";
 import { loadIndex, loadExamples } from "./lib/index.js";
+import { createWall, paint } from "./lib/wall.js";
+import { createLoupe, createPeek } from "./lib/loupe.js";
 
 const $ = (id) => document.getElementById(id);
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const shortTitle = (t) => t.replace(/\.(webm|ogv|ogg|mp4|mov)$/i, "");
 const waiting = new Map();
 let seq = 0;
-let worker, config, videos, examples, ready, hits = [], current = null;
+let worker, config, videos, examples, ready, wall, loupe, query, hits = [], current = null, turn = 0;
 // What a sentence of the viewer's own makes the browser download, once: runtime, tokenizer and text model.
 const DOWNLOAD_MB = 170;
 
@@ -34,6 +36,13 @@ function status(message, error = false) {
 async function init() {
   [{ config, videos }, examples] = await Promise.all([loadIndex(document.baseURI), loadExamples(document.baseURI)]);
   $("count").textContent = `${videos.length} video, ${Math.round(videos.reduce((a, v) => a + v.duration, 0) / 60)} phút`;
+  // Table order: the strips of the opening search lie on top, the rest alternate in colour.
+  const order = ["falls", "whale", "pottery", "artemis", "shibuya", "elephant", "harvest", "train", "eggcake", "snow", "dogs", "antares", "quay", "workout", "station", "crossing", "bridge"];
+  videos.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  wall = createWall($("wall"), $("marks"), config.spacing);
+  loupe = createLoupe($("loupe"), $("lens"), $("wall"), wall);
+  createPeek($("peek"), $("wall"), wall, (frame) => open(frame.video, null, true, frame));
+  wall.layout(videos);
   credits();
   $("examples").replaceChildren(
     ...[...examples.keys()].map((sentence) =>
@@ -50,7 +59,7 @@ async function init() {
   // Open on a finished search, so the page shows what it does before anything is typed.
   const [first] = examples.keys();
   $("q").value = first;
-  await run(first, false);
+  await run(first, { play: !matchMedia("(prefers-reduced-motion: reduce)").matches, scroll: false });
 }
 
 function credits() {
@@ -74,76 +83,89 @@ function ensureModel() {
   return ready;
 }
 
-async function run(sentence, play = true) {
+async function run(sentence, { play = true, scroll = true } = {}) {
   $("go").disabled = true;
   try {
-    let query = examples.get(sentence);
-    const stored = Boolean(query);
+    let vector = examples.get(sentence);
+    const stored = Boolean(vector);
     if (!stored) {
       await ensureModel();
-      status("Đang tìm…");
-      query = await ask("text", { sentence: config.template.replace("{}", sentence.toLowerCase()) });
+      status("Đang soi…");
+      vector = await ask("text", { sentence: config.template.replace("{}", sentence.toLowerCase()) });
     }
-    hits = search(videos, query, config);
+    query = vector;
+    hits = search(videos.filter((v) => !v.reading), query, config);
     const source = stored
       ? `Câu mẫu đã tính sẵn, không tải mô hình; câu tự gõ cần tải khoảng ${DOWNLOAD_MB} MB một lần.`
       : "Câu này được tính bằng mô hình trên máy bạn.";
-    status(`${hits.length} đoạn gần nhất. ${source} Luôn có kết quả, kể cả khi không video nào có cảnh bạn tả.`);
+    status(`Khung càng sáng càng khớp, ${hits.length} đoạn gần nhất được khoanh. ${source} Luôn có kết quả, kể cả khi không video nào có cảnh bạn tả.`);
+    for (const b of $("examples").children) b.setAttribute("aria-pressed", String(b.textContent === sentence));
     results();
-    open(hits[0].video, hits[0], play);
+    await open(hits[0].video, hits[0], play, undefined, scroll);
   } catch (e) {
-    status(`${e.message} Bấm Tìm để thử lại.`, true);
+    status(`${e.message} Bấm Soi để thử lại.`, true);
   } finally {
     $("go").disabled = false;
   }
 }
 
 function results() {
-  $("empty").hidden = true;
+  wall.expose(query, wall.middle(hits[0]));
+  const places = wall.circle(hits);
   $("results").replaceChildren(
     ...hits.map((hit, rank) => {
       const li = document.createElement("li");
-      const button = document.createElement("button");
-      const keys = uniformKeyframes(hit.video.n, budgetFor(hit.video.n, config.spacing));
-      const mid = (hit.start + hit.end) / 2;
-      const k = keys.reduce((best, key, i) => (Math.abs(key - mid) < Math.abs(keys[best] - mid) ? i : best), 0);
-      const thumb = document.createElement("span");
-      thumb.className = "thumb";
-      if (hit.video.thumbs) {
-        const rows = Math.ceil(keys.length / 10);
-        thumb.style.backgroundImage = `url("${hit.video.thumbs}")`;
-        thumb.style.backgroundSize = `1000% ${rows * 100}%`;
-        thumb.style.backgroundPosition = `${((k % 10) / 9) * 100}% ${rows > 1 ? (Math.floor(k / 10) / (rows - 1)) * 100 : 0}%`;
-      }
-      const label = document.createElement("span");
-      label.append(
-        Object.assign(document.createElement("strong"), { textContent: `${clock(hit.start)} – ${clock(hit.end)}` }),
-        Object.assign(document.createElement("span"), { textContent: shortTitle(hit.video.title) }),
-      );
-      button.append(thumb, label);
-      button.setAttribute("aria-label", `Kết quả ${rank + 1}: ${shortTitle(hit.video.title)}, từ ${clock(hit.start)} đến ${clock(hit.end)}`);
-      button.onclick = () => open(hit.video, hit, true);
+      const button = Object.assign(document.createElement("button"), { type: "button", textContent: rank + 1, onclick: () => open(hit.video, hit, true) });
+      button.setAttribute("aria-label", `Đoạn ${rank + 1}: ${shortTitle(hit.video.title)}, từ ${clock(hit.start)} đến ${clock(hit.end)}`);
+      button.style.setProperty("--wait", `${420 + rank * 110}ms`);
+      li.style.transform = `translate(${places[rank].x}px, ${places[rank].y}px)`;
       li.append(button);
       li.hit = hit;
+      li.mark = places[rank].group;
       return li;
     }),
   );
 }
 
-function open(video, hit, play) {
+// Opens a found segment, or any frame of the table when hit is null.
+async function open(video, hit, play, frame = wall.middle(hit), scroll = true) {
+  const mine = ++turn;
   const player = $("player");
+  player.pause();
+  player.classList.remove("ready");
+  const at = hit ? hit.start : frame.second;
   const changed = current?.video !== video;
-  current = { video, hit };
+  current = { video, hit, frame };
   if (changed) player.src = video.src;
-  const go = () => {
-    if (hit) player.currentTime = hit.start;
-    if (play) player.play().catch(() => {});
-  };
-  changed ? player.addEventListener("loadedmetadata", go, { once: true }) : go();
+  const seated = new Promise((resolve) => {
+    const go = () => {
+      player.addEventListener("seeked", resolve, { once: true });
+      player.currentTime = at;
+    };
+    changed ? player.addEventListener("loadedmetadata", go, { once: true }) : go();
+  });
   $("title").textContent = shortTitle(video.title);
-  $("span").textContent = hit ? `Đoạn khớp: giây ${Math.round(hit.start)} đến giây ${Math.round(hit.end)}` : "Gõ một câu để tìm đoạn khớp.";
-  for (const li of $("results").children) li.firstChild.setAttribute("aria-current", String(li.hit === hit));
+  $("span").textContent = hit ? `${clock(hit.start)} – ${clock(hit.end)}, đoạn ${hits.indexOf(hit) + 1} trên ${hits.length}` : `từ ${clock(at)}`;
+  for (const li of $("results").children) {
+    const now = li.hit === hit;
+    li.firstChild.setAttribute("aria-current", String(now));
+    li.mark.toggleAttribute("data-now", now);
+  }
+  if (scroll) bring(frame);
+  await loupe.glide(frame);
+  if (mine !== turn) return;
   draw();
+  await seated;
+  if (mine !== turn) return;
+  player.classList.add("ready");
+  if (play) player.play().catch(() => {});
+}
+
+// Keeps the segment and the open picture in view when they lie outside the window.
+function bring(frame) {
+  const y = $("wall").getBoundingClientRect().top + frame.y;
+  if (y > 70 && y + $("loupe").offsetHeight + 40 < innerHeight) return;
+  scrollBy({ top: y - Math.max(90, (innerHeight - $("loupe").offsetHeight) / 3), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 function draw() {
@@ -153,22 +175,19 @@ function draw() {
   const w = (canvas.width = canvas.clientWidth * scale);
   const h = (canvas.height = canvas.clientHeight * scale);
   const g = canvas.getContext("2d");
+  const line = h * 0.56;
+  g.fillStyle = "#4a5157";
+  g.fillRect(0, line, w, 3 * scale);
   if (hit) {
-    // One height scale for the whole query, so a weak video looks weak.
-    const all = hits.flatMap((x) => x.timeline);
-    const lo = Math.min(...all);
-    const hi = Math.max(...all);
-    const step = w / video.n;
-    hit.timeline.forEach((s, i) => {
-      const bar = Math.max(0.04, (s - lo) / (hi - lo || 1)) * h;
-      g.fillStyle = i >= hit.start && i < hit.end ? "#f4c430" : "#56645e";
-      g.fillRect(i * step, h - bar, Math.max(1, step - scale), bar);
-    });
+    g.fillStyle = "#ff4a50";
+    g.fillRect((hit.start / video.duration) * w, line - 3 * scale, Math.max(4 * scale, ((hit.end - hit.start) / video.duration) * w), 9 * scale);
   }
-  g.fillStyle = "#eef1ea";
-  g.fillRect(($("player").currentTime / video.duration) * w, 0, 2 * scale, h);
-  $("end").textContent = clock(video.duration);
-  $("now").textContent = clock($("player").currentTime);
+  const t = $("player").currentTime;
+  g.fillStyle = "#fff";
+  g.fillRect((t / video.duration) * (w - 3 * scale), h * 0.18, 3 * scale, h * 0.76);
+  canvas.setAttribute("aria-valuemax", String(Math.round(video.duration)));
+  canvas.setAttribute("aria-valuenow", String(Math.round(t)));
+  canvas.setAttribute("aria-valuetext", `${clock(t)} trên ${clock(video.duration)}`);
 }
 
 async function addVideo(file) {
@@ -189,19 +208,31 @@ async function addVideo(file) {
     const g = canvas.getContext("2d", { willReadFrequently: true });
     const keys = uniformKeyframes(n, budgetFor(n, config.spacing));
     const vectors = [];
+    const tiles = [];
+    const own = { id: `own-${videos.length}`, title: file.name, n, duration: el.duration, src: url, vectors, tiles, reading: true };
+    videos.unshift(own);
+    wall.layout(videos);
+    settle();
+    const small = Object.assign(document.createElement("canvas"), { width: 320, height: 180 });
+    const fit = Math.min(320 / el.videoWidth, 180 / el.videoHeight);
     for (const [i, t] of keys.entries()) {
       const seeked = wait("seeked");
       el.currentTime = t + 0.01;
       await seeked;
       g.drawImage(el, 0, 0, 224, 224);
       const rgba = g.getImageData(0, 0, 224, 224).data;
+      small.getContext("2d").drawImage(el, 160 - (el.videoWidth * fit) / 2, 90 - (el.videoHeight * fit) / 2, el.videoWidth * fit, el.videoHeight * fit);
+      tiles.push(small.toDataURL("image/jpeg", 0.8));
+      paint(wall.frames.find((f) => f.video === own && f.k === i).el, own, i, keys.length);
       vectors.push(await ask("image", { rgba }, [rgba.buffer]));
       $("own-status").textContent = `Đang đọc khung ${i + 1}/${keys.length}`;
     }
-    videos.push({ id: `own-${videos.length}`, title: file.name, n, duration: el.duration, src: url, vectors });
-    $("own-status").textContent = `Đã thêm "${file.name}". Video không rời khỏi máy bạn. Gõ câu và bấm Tìm.`;
+    own.reading = false;
+    $("own-status").textContent = `"${file.name}" đã nằm trên cùng của bàn. Video không rời khỏi máy bạn. Tả một cảnh rồi bấm Soi.`;
     status("");
   } catch (e) {
+    const half = videos.findIndex((v) => v.src === url);
+    if (half >= 0) videos.splice(half, 1), wall.layout(videos), settle();
     $("own-status").textContent = e.message;
   } finally {
     $("own").disabled = false;
@@ -225,8 +256,58 @@ $("timeline").onkeydown = (e) => {
     $("player").currentTime += d;
   }
 };
-for (const ev of ["timeupdate", "seeked"]) $("player").addEventListener(ev, () => current && draw());
-addEventListener("resize", () => current && draw());
+const step = (d) => {
+  const i = hits.indexOf(current?.hit);
+  const hit = hits[(i + d + hits.length) % hits.length] ?? hits[0];
+  if (hit) open(hit.video, hit, true);
+};
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+const toggle = () => ($("player").paused ? replay() : $("player").pause());
+function replay() {
+  const { hit } = current;
+  if (hit && $("player").currentTime >= hit.end - 0.2 && $("player").currentTime < hit.end + 0.6) $("player").currentTime = hit.start;
+  $("player").play().catch(() => {});
+}
+$("play").onclick = toggle;
+$("player").onclick = toggle;
+for (const ev of ["play", "pause"])
+  $("player").addEventListener(ev, () => {
+    const on = !$("player").paused;
+    $("loupe").classList.toggle("playing", on);
+    $("play").setAttribute("aria-label", on ? "Dừng" : "Phát");
+  });
+let last = 0;
+$("player").addEventListener("timeupdate", () => {
+  const { hit } = current;
+  const t = $("player").currentTime;
+  // Stops where the segment ends; pressing play again after that carries on.
+  if (hit && last < hit.end && t >= hit.end && t - last < 1) $("player").pause();
+  last = t;
+  draw();
+});
+$("player").addEventListener("seeked", () => ((last = $("player").currentTime), current && draw()));
+
+// Puts marks, numbers and the open picture back in place after the strips have moved.
+function settle() {
+  if (!hits.length) return;
+  const places = wall.circle(hits);
+  [...$("results").children].forEach((li, i) => {
+    li.style.transform = `translate(${places[i].x}px, ${places[i].y}px)`;
+    li.mark = places[i].group;
+    li.mark.toggleAttribute("data-now", li.hit === current?.hit);
+  });
+  current.frame = wall.frames.find((f) => f.video === current.video && f.k === current.frame.k);
+  loupe.rest(current.frame);
+  draw();
+}
+let width = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === width || !wall) return;
+  width = innerWidth;
+  wall.layout(videos);
+  settle();
+});
 $("own").onchange = (e) => e.target.files[0] && addVideo(e.target.files[0]);
 
 init().catch(() => status("Không tải được chỉ mục video. Tải lại trang để thử lại.", true));

@@ -12,6 +12,7 @@ export async function loadIndex(base) {
     ...v,
     src: `videos/${v.id}.mp4`,
     thumbs: `data/thumbs/${v.id}.jpg`,
+    frames: `data/frames/${v.id}.webp`,
     vectors: Array.from({ length: v.count }, (_, i) => all.subarray((v.offset + i) * dim, (v.offset + i + 1) * dim)),
   }));
   return { config, videos };

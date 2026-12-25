@@ -15,8 +15,8 @@ after(async () => {
   server?.close();
 });
 
-async function fresh() {
-  const context = await browser.newContext();
+async function fresh(options) {
+  const context = await browser.newContext(options);
   const requests = [];
   context.on("request", (r) => requests.push(r.url()));
   const page = await context.newPage();
@@ -36,16 +36,63 @@ const assertNoModel = ({ requests, workers }) => {
   assert.deepEqual(workers, []);
 };
 
-test("the page opens on a finished search, paused at the start of the best moment", async () => {
+test("the page opens on a finished search and plays the best moment", async () => {
   const session = await fresh();
   const { page } = session;
   assert.equal(await page.inputValue("#q"), "thác nước đổ trắng xóa");
   assert.equal(await page.locator("#results li").count(), 8);
-  const start = await page.locator("#results li").first().evaluate((li) => li.hit.start);
-  await page.waitForFunction((t) => Math.abs(document.getElementById("player").currentTime - t) < 0.5, start);
+  const { start, end } = await page.locator("#results li").first().evaluate((li) => ({ start: li.hit.start, end: li.hit.end }));
+  await page.waitForFunction(() => !document.getElementById("player").paused);
+  const now = await page.evaluate(() => document.getElementById("player").currentTime);
+  assert.ok(now >= start - 0.1 && now < end, `${now} is outside ${start}-${end}`);
+  await page.click("#play");
   assert.equal(await page.evaluate(() => document.getElementById("player").paused), true);
   assertNoModel(session);
   assert.deepEqual(session.errors, []);
+  await session.context.close();
+});
+
+test("with reduced motion the page opens paused at the start of the best moment", async () => {
+  const session = await fresh({ reducedMotion: "reduce" });
+  const { page } = session;
+  const start = await page.locator("#results li").first().evaluate((li) => li.hit.start);
+  await page.waitForFunction((t) => Math.abs(document.getElementById("player").currentTime - t) < 0.5, start);
+  assert.equal(await page.evaluate(() => document.getElementById("player").paused), true);
+  await session.context.close();
+});
+
+test("the table holds every indexed frame, and the loops lie on the frames of their segment", async () => {
+  const session = await fresh();
+  const { page } = session;
+  const { frames, indexed } = await page.evaluate(async () => ({
+    frames: document.querySelectorAll(".strip > i").length,
+    indexed: (await (await fetch("data/index.json")).json()).videos.reduce((a, v) => a + v.count, 0),
+  }));
+  assert.equal(frames, indexed);
+  assert.equal(await page.locator("#marks g").count(), 8);
+  // The first loop must surround the brightest film: its frames are lit more than the median frame.
+  const [marked, median] = await page.evaluate(() => {
+    const box = document.querySelector("#marks g path").getBoundingClientRect();
+    const all = [...document.querySelectorAll(".strip > i")];
+    const light = (el) => Number(el.style.opacity);
+    const inside = all.filter((el) => { const r = el.getBoundingClientRect(); return r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom; });
+    const sorted = all.map(light).sort((a, b) => a - b);
+    return [inside.map(light), sorted[sorted.length >> 1]];
+  });
+  assert.ok(marked.length > 0);
+  assert.ok(Math.min(...marked) > median, `${marked} against ${median}`);
+  await session.context.close();
+});
+
+test("a frame of the table opens its own video at its own second, and a phone never scrolls sideways", async () => {
+  const session = await fresh({ viewport: { width: 390, height: 844 } });
+  const { page } = session;
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+  const strip = page.locator(".strip", { hasText: "Crossing the H" }).first();
+  await strip.locator("i").first().click();
+  await page.waitForFunction(() => document.getElementById("player").src.includes("bridge") && document.getElementById("player").readyState >= 2);
+  assert.ok((await page.evaluate(() => document.getElementById("player").currentTime)) < 6);
+  assert.match(await page.textContent("#title"), /Crossing the H/);
   await session.context.close();
 });
 
@@ -63,6 +110,30 @@ test("every sample gives results without any model request", async () => {
   assertNoModel(session);
   assert.deepEqual(session.errors, []);
   await session.context.close();
+});
+
+test("a video of the viewer's own is laid on top of the table and can be found", async () => {
+  // A stand-in for the models: every picture and every sentence gets the same vector, so the new video ties for first.
+  const worker = `onmessage = ({ data }) => {
+    const v = new Float32Array(768); v[0] = 1;
+    setTimeout(() => postMessage({ type: "done", id: data.id, result: data.type === "load" ? undefined : v }), 20);
+  };`;
+  const context = await browser.newContext();
+  await context.route("**/lib/worker.js", (route) => route.fulfill({ contentType: "text/javascript", body: worker }));
+  const page = await context.newPage();
+  await page.goto(server.url);
+  await page.locator("#results li").first().waitFor();
+  const before = await page.locator(".strip > i").count();
+  await page.setInputFiles("#own", new URL("../../web/videos/elephant.mp4", import.meta.url).pathname);
+  await page.waitForFunction(() => document.getElementById("own-status").textContent.includes("trên cùng của bàn"));
+  assert.equal(await page.locator(".strip > i").count(), before + 12);
+  assert.equal(await page.locator(".strip .name").first().textContent(), "elephant");
+  assert.equal(await page.locator(".strip").first().locator("i").evaluateAll((all) => all.filter((el) => el.style.background.includes("data:image")).length), 12);
+  await page.fill("#q", "con voi nào đó");
+  await page.click("#go");
+  await page.waitForFunction(() => document.getElementById("title").textContent === "elephant");
+  assert.ok((await page.evaluate(() => document.getElementById("player").src)).startsWith("blob:"));
+  await context.close();
 });
 
 test("a sample changed by one letter goes to the model", async () => {
