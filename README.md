@@ -4,13 +4,15 @@ Describe a scene, such as "white water pouring over a waterfall", and jump to th
 
 **Live demo:** https://tranlynhathao.github.io/VN-Video-Moment-Search/
 
-The page is a light table. All 608 indexed frames lie on it as strips of film. The moments that fit are circled, and a magnifier travels to the one you pick and opens into the video. A broken line marks a guess. When nothing fits, a note on the table says so and nothing is circled.
+The page is one screen. The moments found are listed on the left and the one you pick plays in the middle. Below, all 17 videos lie as strips of their 608 indexed frames, each with its match score over time. Found segments are framed on the strips, with a broken frame for a guess. When nothing fits, the page says so and marks nothing.
+
+<p align="center"><img src="docs/img/search.png" width="830" alt="The page after a search for white water pouring over a waterfall: a list of five moments with their times on the left, the video at the first moment in the middle, and below it the strips of all videos with the found segments framed in red."></p>
 
 It opens on a finished search. Seven sample sentences have their text vectors stored with the page, so they answer without loading the model. A sentence of your own loads the runtime, the tokenizer and the text model once, about 170 MB. You can also add a video from your own machine. It is not uploaded.
 
 This is a second take on an earlier retrieval system, [AIC2025-Qualification](https://github.com/tranlynhathao/AIC2025-Qualification).
 
-<p align="center"><img src="docs/diagrams/pipeline.svg" width="830" alt="Ahead of time: Commons videos are cut to 360p without audio, one frame is taken every 4 seconds, the SigLIP 2 image model turns each frame into a vector, and vectors and thumbnails form the index. At each search, in the browser: the sentence goes through a cut-down SigLIP 2 text model, every second of every video is scored against it, and the page returns segments with a start and an end, or says that the scene is not on the table."></p>
+<p align="center"><img src="docs/diagrams/pipeline.svg" width="830" alt="Ahead of time: Commons videos are cut to 360p without audio, one frame is taken every 4 seconds, the SigLIP 2 image model turns each frame into a vector, and vectors and thumbnails form the index. At each search, in the browser: the sentence goes through a cut-down SigLIP 2 text model, every second of every video is scored against it, and the page returns segments with a start and an end, or says that the scene is in none of the videos."></p>
 
 ## Results
 
@@ -18,21 +20,21 @@ Brackets are 95% intervals.
 
 ### Does it find the scene, and does it say when there is none?
 
-The first version of this page always circled eight moments. Asked for a tiger hunting, which no video shows, it circled street food and a rocket.
+The first version of this page always showed eight moments. Asked for a tiger hunting, which no video shows, it showed street food and a rocket.
 
-Two limits on the match score now decide. Above the upper one a moment is circled, between the two it is offered as a guess, and below the lower one it is not shown. The limits were chosen on 160 scenes. Another 74 short questions, such as "locomotive" or "tornado", were labelled before the model saw them and scored once ([`eval/scenes.tsv`](eval/scenes.tsv), [`eval/site.json`](eval/site.json)):
+Two limits on the match score now decide. Above the upper one a moment is shown as a match, between the two it is offered as a guess, and below the lower one it is not shown. The limits were chosen on 160 scenes. Another 74 short questions, such as "locomotive" or "tornado", were labelled before the model saw them and scored once ([`eval/scenes.tsv`](eval/scenes.tsv), [`eval/site.json`](eval/site.json)):
 
 | | English | Vietnamese |
 | --- | --- | --- |
 | **32 scenes that a video shows:** right video first | 91% (76 to 97) | 59% (42 to 74) |
-| circled | 21 of 32 | 13 of 32 |
+| shown as a match | 21 of 32 | 13 of 32 |
 | offered as a guess | 8 of 32 | 11 of 32 |
 | wrongly refused | 3 of 32 | 8 of 32 |
 | **42 scenes that no video shows:** refused | 41 of 42 | 38 of 42 |
 | offered as a guess | 1 of 42 | 3 of 42 |
-| wrongly circled | 0 of 42 | 1 of 42 |
+| wrongly shown as a match | 0 of 42 | 1 of 42 |
 
-- When the page circles a moment in English, the first one was in the right video 21 of 21 times.
+- When the page shows a match in English, the first one was in the right video 21 of 21 times.
 - It wrongly refused "railway tracks", "trash can" and "sydney opera house".
 - **Vietnamese is clearly worse.** The page is built for English.
 - A first rule with a single limit was dropped: it refused 10 of 30 short questions about scenes that are there, "elephant" among them. Those questions then joined the 160.
@@ -137,4 +139,4 @@ Code: [Apache 2.0](LICENSE). Videos, images, data, models and fonts keep their o
 - **Videos and thumbnails:** Wikimedia Commons, each under its own licence, listed on the page and in [`web/data/sources.json`](web/data/sources.json). Videos were scaled to 360p and the audio removed.
 - **Benchmark:** Charades and Charades-STA, for non-commercial research only. Not included.
 - **Runtime:** [ONNX Runtime Web](https://onnxruntime.ai/) 1.31.1 (MIT).
-- **Fonts:** Archivo and Sedgwick Ave (OFL).
+- **Fonts:** Archivo (OFL).

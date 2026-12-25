@@ -1,80 +1,111 @@
-// The light table: every indexed frame of every video, laid out as strips of film.
-import { uniformKeyframes, budgetFor } from "./moments.js";
+// Every video as one strip: its indexed frames in time order, the match score over time under them, and the found segments marked.
+import { uniformKeyframes, budgetFor, spread, smooth } from "./moments.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const plain = (t) => t.replace(/\.(webm|ogv|ogg|mp4|mov)$/i, "");
+export const plain = (t) => t.replace(/\.(webm|ogv|ogg|mp4|mov)$/i, "");
+const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+// A position on the time axis of a strip, as a share of its track.
+const along = (share) => `calc(var(--label) + var(--track) * ${share.toFixed(5)})`;
+const across = (share) => `calc(var(--track) * ${share.toFixed(5)})`;
 
-export function createWall(root, marks, spacing) {
+function path(name, d) {
+  const node = document.createElementNS(NS, "path");
+  node.setAttribute("class", name);
+  node.setAttribute("d", d);
+  return node;
+}
+
+export function createWall(root, spacing) {
   let frames = [];
-  let grid = { cols: 0, fw: 0, fh: 0, row: 0, top: 0 };
+  const strips = new Map();
+  const order = []; // the videos in the order they were first laid out
 
-  // One entry per frame, in table order. A cut strip leaves one empty place before the next.
-  function layout(videos) {
-    const width = root.clientWidth;
-    const wide = width > 700;
-    const cols = Math.max(8, Math.round(width / (wide ? 50 : 40)));
-    const fw = width / cols;
-    const fh = (fw * 9) / 16;
-    const top = 13;
-    const row = Math.round(fh + top + 7 + (wide ? 6 : 5));
-    grid = { cols, fw, fh, row, top };
-    const lit = new Map(frames.map((f) => [`${f.video.id}:${f.k}`, f.el]));
-    frames = [];
-    const strips = [];
-    let at = 0;
-    for (const video of videos) {
-      const keys = uniformKeyframes(video.n, budgetFor(video.n, spacing));
-      if (cols - (at % cols) < 4) at += cols - (at % cols);
-      let strip = null;
-      keys.forEach((second, k) => {
-        const col = at % cols;
-        const line = Math.floor(at / cols);
-        if (!strip || col === 0) {
-          strip = document.createElement("div");
-          strip.className = "strip";
-          strip.style.transform = `translate(${col * fw}px, ${line * row}px)`;
-          strip.count = 0;
-          const edge = document.createElement("span");
-          edge.textContent = k ? clock(second) : plain(video.title);
-          if (!k) edge.className = "name";
-          strip.append(edge);
-          strips.push(strip);
-        }
-        const el = lit.get(`${video.id}:${k}`) ?? tile(video, k, keys.length);
-        el.style.left = `${strip.count * fw}px`;
-        strip.append(el);
-        strip.count++;
-        strip.style.width = `${strip.count * fw}px`;
-        frames.push({ video, k, second, el, x: (col + 0.5) * fw, y: line * row + top + fh / 2, line, col });
-        at++;
-      });
-      if (at % cols) at++;
-    }
-    const height = Math.ceil(at / cols) * row;
-    root.style.setProperty("--fw", `${fw}px`);
-    root.style.setProperty("--fh", `${fh}px`);
-    root.style.height = `${height}px`;
-    root.querySelectorAll(".strip").forEach((s) => s.remove());
-    root.prepend(...strips);
-    marks.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  function strip(video) {
+    const node = el("div", { className: "strip" });
+    node.dataset.id = video.id;
+    const name = el("button", { type: "button", className: "name", textContent: plain(video.title), title: plain(video.title) });
+    const about = el("span", { className: "about", textContent: clock(video.duration) });
+    const trace = document.createElementNS(NS, "svg");
+    trace.setAttribute("class", "trace");
+    trace.setAttribute("preserveAspectRatio", "none");
+    trace.setAttribute("aria-hidden", "true");
+    const keys = uniformKeyframes(video.n, budgetFor(video.n, spacing));
+    const own = keys.map((second, k) => {
+      const tile = el("i");
+      tile.style.left = along(k / keys.length);
+      tile.style.width = across(1 / keys.length);
+      tile.dataset.k = k;
+      return { video, k, second, el: tile, count: keys.length };
+    });
+    node.append(name, about, ...own.map((f) => f.el), trace, el("u", { className: "head", hidden: true }));
+    return { node, frames: own, trace, about, video, keys };
   }
 
-  // Brightness is the match score; the light spreads outwards from the best frame. When nothing fits, all film stays dark.
-  function expose(query, best, found) {
+  // Puts the picture of each frame into its slice: cropped at the sides, never squeezed.
+  function size() {
+    for (const s of strips.values()) {
+      const first = s.frames[0]?.el;
+      const w = first?.offsetWidth;
+      const h = first?.offsetHeight;
+      if (!w) continue;
+      const tw = Math.max((h * 16) / 9, w);
+      const th = (tw * 9) / 16;
+      for (const f of s.frames) {
+        if (f.video.tiles) {
+          f.el.style.background = f.video.tiles[f.k] ? `#000 url("${f.video.tiles[f.k]}") center / cover no-repeat` : "#23282b";
+          continue;
+        }
+        const rows = Math.ceil(f.count / 10);
+        f.el.style.backgroundImage = `url("${f.video.thumbs}")`;
+        f.el.style.backgroundSize = `${tw * 10}px ${th * rows}px`;
+        f.el.style.backgroundPosition = `${-(f.k % 10) * tw - (tw - w) / 2}px ${-Math.floor(f.k / 10) * th - (th - h) / 2}px`;
+      }
+    }
+  }
+
+  function layout(videos) {
+    for (const v of videos) if (!strips.has(v)) strips.set(v, strip(v));
+    for (const v of strips.keys()) if (!videos.includes(v)) strips.delete(v);
+    for (const v of videos) if (!order.includes(v)) order.push(v);
+    frames = videos.flatMap((v) => strips.get(v).frames);
+    root.replaceChildren(...videos.map((v) => strips.get(v).node));
+    size();
+  }
+
+  // Videos of the viewer's own stay on top, then the videos with a found moment, best first, then the rest.
+  function arrange(hits) {
+    const found = [...new Set(hits.map((h) => h.video))];
+    const own = order.filter((v) => v.tiles && strips.has(v)).reverse();
+    const rest = order.filter((v) => !v.tiles && !found.includes(v));
+    for (const v of [...own, ...found.filter((v) => !v.tiles), ...rest]) if (strips.has(v)) root.append(strips.get(v).node);
+    root.scrollTop = 0;
+  }
+
+  // Brightness of a frame is its match score; when nothing fits, all frames stay dim.
+  // The line under the frames is the score the search thresholds: every second, smoothed over its neighbours.
+  function expose(query, found, { radius, maybe, sure }) {
     const scores = frames.map((f) => (f.score = f.video.reading ? -1 : f.video.vectors[f.k].reduce((a, x, i) => a + x * query[i], 0)));
     const sorted = [...scores].sort((a, b) => a - b);
     const lo = sorted[Math.floor(sorted.length * 0.55)];
     const hi = sorted[sorted.length - 3];
     for (const f of frames) {
       const t = Math.min(1, Math.max(0, (f.score - lo) / (hi - lo || 1)));
-      f.el.style.transitionDelay = `${Math.min(420, Math.hypot(f.x - best.x, f.y - best.y) * 0.45)}ms`;
-      f.el.style.opacity = found ? (0.34 + 0.66 * t).toFixed(3) : "0.3";
+      f.el.style.opacity = found ? (0.5 + 0.5 * t).toFixed(3) : "0.62";
+    }
+    const lines = [...strips.values()].filter((s) => !s.video.reading).map((s) => [s, smooth(spread(s.frames.map((f) => f.score), s.keys, s.video.n), radius)]);
+    // One scale for all strips. Far below the lowest score shown there is nothing to tell apart, so it ends there.
+    const roof = Math.max(sure + 0.01, ...lines.flatMap(([, x]) => x));
+    const floor = maybe - 2 * (roof - maybe);
+    const y = (v) => (100 - ((Math.max(v, floor) - floor) / (roof - floor)) * 100).toFixed(1);
+    for (const [s, line] of lines) {
+      s.trace.setAttribute("viewBox", `0 0 ${line.length} 100`);
+      s.trace.replaceChildren(path("limit", `M0 ${y(maybe)}H${line.length}`), path("score", `M${line.map((v, i) => `${i + 0.5} ${y(v)}`).join("L")}`));
     }
   }
 
   const inside = (hit) => {
-    const own = frames.filter((f) => f.video === hit.video);
+    const own = strips.get(hit.video).frames;
     const got = own.filter((f) => f.second >= hit.start && f.second < hit.end);
     const mid = (hit.start + hit.end) / 2;
     return got.length ? got : [own.reduce((a, b) => (Math.abs(b.second - mid) < Math.abs(a.second - mid) ? b : a))];
@@ -84,76 +115,73 @@ export function createWall(root, marks, spacing) {
     return got[Math.floor((got.length - 1) / 2)];
   };
 
-  // A loop drawn by hand round each run of frames; a segment cut by the end of a row gets two. A guess gets a broken line.
-  function circle(hits, sure) {
-    marks.replaceChildren();
-    return hits.map((hit, rank) => {
-      const runs = new Map();
-      for (const f of inside(hit)) runs.set(f.line, [...(runs.get(f.line) ?? []), f]);
-      const group = document.createElementNS(NS, "g");
-      group.style.setProperty("--wait", `${260 + rank * 110}ms`);
-      group.toggleAttribute("data-guess", hit.score < sure);
-      for (const run of runs.values()) {
-        const path = document.createElementNS(NS, "path");
-        path.setAttribute("d", loop(run[0].x - grid.fw / 2, run[0].y - grid.fh / 2, run.length * grid.fw, grid.fh, rank + run[0].line * 7));
-        path.setAttribute("pathLength", "1");
-        group.append(path);
-      }
-      marks.append(group);
-      const [first] = inside(hit);
-      return { group, x: first.x - grid.fw / 2, y: first.y - grid.fh / 2 };
+  // A frame round the pictures of each found segment; a guess gets a broken one. Returns the marks in rank order.
+  function mark(hits, sure, onPick) {
+    root.querySelectorAll(".mark").forEach((m) => m.remove());
+    for (const s of strips.values()) s.about.textContent = clock(s.video.duration);
+    const marks = hits.map((hit, rank) => {
+      const s = strips.get(hit.video);
+      const got = inside(hit);
+      const b = el("button", { type: "button", className: "mark", textContent: rank + 1 });
+      b.setAttribute("aria-label", `Moment ${rank + 1} on the strip of ${plain(hit.video.title)}`);
+      b.toggleAttribute("data-guess", hit.score < sure);
+      b.style.left = along(got[0].k / got[0].count);
+      b.style.width = across(got.length / got[0].count);
+      b.onclick = (e) => {
+        e.stopPropagation();
+        onPick(hit);
+      };
+      s.node.append(b);
+      const n = hits.filter((h) => h.video === hit.video).length;
+      s.about.textContent = `${clock(hit.video.duration)} · ${n} ${n === 1 ? "moment" : "moments"}`;
+      return b;
     });
+    return marks;
   }
 
-  function nearest(x, y) {
-    const line = Math.round((y - grid.top - grid.fh / 2) / grid.row);
-    let best = null;
-    for (const f of frames) if (f.line === line && (!best || Math.abs(f.x - x) < Math.abs(best.x - x))) best = f;
-    return best && Math.abs(best.x - x) <= grid.fw * 0.75 ? best : null;
+  // The second under the pointer on a strip, with the frame that stands for it; null off the track.
+  function at(event) {
+    const node = event.target.closest(".strip");
+    const s = node && [...strips.values()].find((x) => x.node === node);
+    if (!s) return null;
+    const a = s.frames[0].el.getBoundingClientRect();
+    const z = s.frames.at(-1).el.getBoundingClientRect();
+    const share = (event.clientX - a.left) / (z.right - a.left);
+    if (share < 0 || share > 1) return null;
+    const frame = s.frames[Math.min(s.frames.length - 1, Math.floor(share * s.frames.length))];
+    return { frame, video: s.video, second: Math.min(s.video.duration - 0.5, share * s.video.duration) };
   }
 
-  return { layout, expose, circle, nearest, middle, inside, get frames() { return frames; }, get grid() { return grid; } };
+  // Where the video that is open stands on its strip.
+  function head(video, second) {
+    for (const s of strips.values()) {
+      const u = s.node.querySelector(".head");
+      u.hidden = s.video !== video;
+      s.node.toggleAttribute("data-open", s.video === video);
+      if (!u.hidden) u.style.left = along(Math.min(1, second / video.duration));
+    }
+  }
+
+  // Scrolls only the panel of strips, never the page.
+  function reveal(video) {
+    const node = strips.get(video)?.node;
+    if (!node) return;
+    const top = node.offsetTop - root.offsetTop;
+    if (top < root.scrollTop) root.scrollTop = top;
+    else if (top + node.offsetHeight > root.scrollTop + root.clientHeight) root.scrollTop = top + node.offsetHeight - root.clientHeight;
+  }
+
+  return { layout, size, arrange, expose, mark, at, head, reveal, inside, middle, get frames() { return frames; } };
 }
 
-// A frame from a 10-column sheet, or from the picture of a frame that was just read.
-export function paint(el, video, k, count, sharp = false) {
+// One frame, whole, from a 10-column sheet or from the picture of a frame that was just read.
+export function paint(node, video, k, count) {
   if (video.tiles) {
-    el.style.background = video.tiles[k] ? `#000 url("${video.tiles[k]}") center / contain no-repeat` : "#23282b";
+    node.style.background = video.tiles[k] ? `#000 url("${video.tiles[k]}") center / contain no-repeat` : "#23282b";
     return;
   }
   const rows = Math.ceil(count / 10);
-  el.style.backgroundImage = `url("${sharp ? video.frames : video.thumbs}")`;
-  el.style.backgroundSize = `1000% ${rows * 100}%`;
-  el.style.backgroundPosition = `${((k % 10) / 9) * 100}% ${rows > 1 ? (Math.floor(k / 10) / (rows - 1)) * 100 : 0}%`;
-}
-
-function tile(video, k, count) {
-  const el = document.createElement("i");
-  paint(el, video, k, count);
-  return el;
-}
-
-function loop(x, y, w, h, seed) {
-  let s = (seed + 1) * 9301;
-  const r = (a) => ((s = (s * 9301 + 49297) % 233280) / 233280 - 0.5) * 2 * a;
-  const pad = 7;
-  const cx = x + w / 2;
-  const cy = y + h / 2;
-  const rx = w / 2 + pad;
-  const ry = h / 2 + pad + 2;
-  const at = (deg, grow) => {
-    const a = (deg * Math.PI) / 180;
-    const p = 0.42; // between an ellipse and a rounded box, so long runs stay inside
-    const c = Math.cos(a);
-    const n = Math.sin(a);
-    return [cx + Math.sign(c) * Math.abs(c) ** p * (rx + grow) + r(1.6), cy + Math.sign(n) * Math.abs(n) ** (p + 0.25) * (ry + grow) + r(1.6)];
-  };
-  const pts = [];
-  for (let d = -128; d <= 262; d += 30) pts.push(at(d, d > 200 ? 4 : 0));
-  let d = `M${pts[0].map((v) => v.toFixed(1))}`;
-  for (let i = 1; i < pts.length - 1; i++) {
-    const m = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2];
-    d += `Q${pts[i].map((v) => v.toFixed(1))} ${m.map((v) => v.toFixed(1))}`;
-  }
-  return d;
+  node.style.backgroundImage = `url("${video.thumbs}")`;
+  node.style.backgroundSize = `1000% ${rows * 100}%`;
+  node.style.backgroundPosition = `${((k % 10) / 9) * 100}% ${rows > 1 ? (Math.floor(k / 10) / (rows - 1)) * 100 : 0}%`;
 }

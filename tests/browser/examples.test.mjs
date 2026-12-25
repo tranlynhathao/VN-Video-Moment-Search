@@ -70,10 +70,10 @@ test("the table holds every indexed frame, and the loops lie on the frames of th
     indexed: (await (await fetch("data/index.json")).json()).videos.reduce((a, v) => a + v.count, 0),
   }));
   assert.equal(frames, indexed);
-  assert.equal(await page.locator("#marks g").count(), await page.locator("#results li").count());
-  // The first loop must surround the brightest film: its frames are lit more than the median frame.
+  assert.equal(await page.locator(".mark").count(), await page.locator("#results li").count());
+  // The first mark must surround the brightest film: its frames are lit more than the median frame.
   const [marked, median] = await page.evaluate(() => {
-    const box = document.querySelector("#marks g path").getBoundingClientRect();
+    const box = document.querySelector(".mark").getBoundingClientRect();
     const all = [...document.querySelectorAll(".strip > i")];
     const light = (el) => Number(el.style.opacity);
     const inside = all.filter((el) => { const r = el.getBoundingClientRect(); return r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom; });
@@ -114,10 +114,10 @@ test("every sample gives results without any model request", async () => {
     });
     assert.equal(shown > 0, there);
     if (there) assert.ok(low >= maybe && high >= sure, `${low} to ${high}`);
-    // The answer for a scene that no video shows: a note, no loops, no picture.
+    // The answer for a scene that no video shows: a note, no marks, no picture.
     assert.equal(await page.locator("#absent").isVisible(), !there);
-    assert.equal(await page.locator("#loupe").isVisible(), there);
-    assert.equal(await page.locator("#marks g").count(), shown);
+    assert.equal(await page.locator("#stage").isVisible(), there);
+    assert.equal(await page.locator(".mark").count(), shown);
   }
   assertNoModel(session);
   assert.deepEqual(session.errors, []);
@@ -137,7 +137,7 @@ test("a video of the viewer's own is laid on top of the table and can be found",
   await page.locator("#results li").first().waitFor();
   const before = await page.locator(".strip > i").count();
   await page.setInputFiles("#own", new URL("../../web/videos/elephant.mp4", import.meta.url).pathname);
-  await page.waitForFunction(() => document.getElementById("own-status").textContent.includes("at the top of the table"));
+  await page.waitForFunction(() => document.getElementById("own-status").textContent.includes("is now the top strip"));
   assert.equal(await page.locator(".strip > i").count(), before + 12);
   assert.equal(await page.locator(".strip .name").first().textContent(), "elephant");
   assert.equal(await page.locator(".strip").first().locator("i").evaluateAll((all) => all.filter((el) => el.style.background.includes("data:image")).length), 12);
@@ -175,7 +175,8 @@ test("typed questions get the answers of the study", { skip: !process.env.LIVE, 
     await page.click("#go");
     await page.waitForFunction(() => document.getElementById("status").textContent.includes("read by the model") && !document.getElementById("go").disabled, null, { timeout: 600_000 });
     const got = await page.evaluate(async () => {
-      const guesses = [...document.querySelectorAll("#marks g")].map((g) => g.hasAttribute("data-guess"));
+      // in rank order, as the list is
+      const guesses = [...document.querySelectorAll("#results li")].map((li) => li.mark.hasAttribute("data-guess"));
       return !guesses.length ? "no" : guesses[0] ? "maybe" : "sure";
     });
     if (got !== verdict) differ.push(`${question}: ${got}, not ${verdict}`);
