@@ -3,63 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Light Table: find a moment in a video by describing it</title>
+<title>Video Moment Search: find a moment by describing it</title>
 <meta name="description" content="Describe a scene in a sentence and jump to it in the video. Runs entirely in your browser.">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header>
-  <div class="title">
-    <h1>The Light Table</h1>
-    <p><span id="count">Every video</span> laid out on the table. Describe a scene and the magnifier slides to it.</p>
+<header class="bar">
+  <h1>Video Moment Search</h1>
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-search" data-tab="search" aria-controls="search" aria-selected="true">Search</button>
+    <button type="button" role="tab" id="tab-accuracy" data-tab="accuracy" aria-controls="accuracy" aria-selected="false">Accuracy and limits</button>
   </div>
-  <form id="form" role="search">
-    <input id="q" type="search" aria-label="Describe the scene to find" placeholder="describe a scene" autocomplete="off" spellcheck="false" required>
-    <button id="go" type="submit">Look</button>
-  </form>
-  <div id="examples" aria-label="Sample sentences"></div>
+  <p class="local">Everything runs in this browser</p>
+  <a href="https://github.com/tranlynhathao/VN-Video-Moment-Search">Code</a>
 </header>
+
 <main>
-  <p id="status" role="status"></p>
-  <div id="wall">
-    <svg id="marks" aria-hidden="true"></svg>
+<div id="search" role="tabpanel" aria-labelledby="tab-search">
+  <div class="ask">
+    <form id="form" role="search">
+      <input id="q" type="search" aria-label="Describe the scene to find" placeholder="Describe a scene" autocomplete="off" spellcheck="false" required>
+      <button id="go" class="button primary" type="submit">Search</button>
+    </form>
+    <div id="examples" role="group" aria-label="Sample sentences"></div>
+    <p id="status" role="status"></p>
+  </div>
+
+  <section class="found" aria-labelledby="h-found">
+    <h2 id="h-found">Moments found <span id="tally-found"></span></h2>
+    <div id="absent" hidden><p>No video here shows <b></b></p><span>No strip below reaches the dashed line. Try other words, or open any video yourself.</span></div>
     <ol id="results" aria-label="Moments found"></ol>
-    <p id="absent" aria-hidden="true" hidden><b></b>not on this table</p>
-    <div id="peek" aria-hidden="true"><i></i><b></b></div>
-    <div id="loupe" hidden>
-      <div class="ring">
-        <div class="glass">
-          <div id="lens"></div>
-          <video id="player" muted playsinline preload="metadata"></video>
-        </div>
-        <canvas id="timeline" tabindex="0" role="slider" aria-label="Time line; the red part is the match. Click to jump, arrow keys move 5 seconds."></canvas>
-        <div class="bar">
-          <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 3.5v13l10.5-6.5z"/><path class="i-pause" d="M5 4h3.6v12H5zM11.4 4H15v12h-3.6z"/></svg></button>
-          <p><strong id="span"></strong><span id="title"></span></p>
-          <button id="prev" type="button" aria-label="Previous moment"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="line" d="M12.5 4 6.5 10l6 6"/></svg></button>
-          <button id="next" type="button" aria-label="Next moment"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="line" d="m7.5 4 6 6-6 6"/></svg></button>
-        </div>
+  </section>
+
+  <section class="view" aria-label="Player">
+    <p class="nothing">Choose a strip below to watch a video.</p>
+    <div id="stage" hidden>
+      <div class="screen"><video id="player" muted playsinline preload="metadata"></video></div>
+      <canvas id="timeline" tabindex="0" role="slider" aria-label="Time line; the red part is the match. Click to jump, arrow keys move 5 seconds."></canvas>
+      <div class="controls">
+        <button id="prev" type="button" aria-label="Previous moment"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="line" d="M12.5 4 6.5 10l6 6"/></svg></button>
+        <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 3.5v13l10.5-6.5z"/><path class="i-pause" d="M5 4h3.6v12H5zM11.4 4H15v12h-3.6z"/></svg></button>
+        <button id="next" type="button" aria-label="Next moment"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="line" d="m7.5 4 6 6-6 6"/></svg></button>
+        <p><strong id="span"></strong> <span id="title"></span></p>
       </div>
     </div>
-  </div>
-</main>
-<div class="notes">
-  <section class="own">
-    <h2>Put your own film on the table</h2>
-    <p>The browser takes one frame every 4 seconds and reads it on your computer; the file is sent nowhere. The first time it downloads about 95 MB more. Videos up to 10 minutes.</p>
-    <p class="pick"><input id="own" type="file" accept="video/*"><label for="own">Choose a video</label></p>
-    <p id="own-status" role="status"></p>
   </section>
+
+  <section class="videos" aria-labelledby="h-videos">
+    <div class="videos-head">
+      <h2 id="h-videos">All videos <span id="count"></span></h2>
+      <p class="pick"><input id="own" type="file" accept="video/*" aria-describedby="own-status"><label class="button" for="own">Add a video</label> <span id="own-status" role="status">It stays on your computer. Up to 10 minutes.</span></p>
+      <p class="key"><span class="k-score">match score over time</span><span class="k-limit">lowest score shown</span><span class="k-mark">match</span><span class="k-guess">guess</span></p>
+    </div>
+    <div id="wall"></div>
+  </section>
+</div>
+
+<div id="accuracy" role="tabpanel" aria-labelledby="tab-accuracy" hidden>
   <section id="measured">
     <h2>What it finds, and what it refuses</h2>
     <div id="tally"></div>
-    <div class="scroll"><table id="t-scenes"></table></div>
+    <div class="scroll" tabindex="0"><table id="t-scenes"></table></div>
     <p>The questions and their answers were fixed before the model saw them, and scored once. They were made up for this test.</p>
-    <div class="scroll"><table id="t-site"></table></div>
+    <h2>The exact moment</h2>
+    <div class="scroll" tabindex="0"><table id="t-site"></table></div>
     <p>A moment counts as right when its overlap with the true one is at least half of the two put together (IoU 0.5). Ranges are 95% confidence intervals. <span id="n-site"></span></p>
-    <div class="scroll"><table id="t-bench"></table></div>
+    <h2>A public benchmark</h2>
+    <div class="scroll" tabindex="0"><table id="t-bench"></table></div>
     <p id="n-bench"></p>
   </section>
   <section>
@@ -70,13 +82,18 @@
       <li>There is one frame every 4 seconds, so times can be a few seconds off.</li>
       <li>It is built for English. In Vietnamese the right video comes first much less often, and more scenes are refused.</li>
     </ul>
+    <h2>Your own video</h2>
+    <p>The browser takes one frame every 4 seconds and reads it on your computer; the file is sent nowhere. The first time it downloads about 95 MB more. Videos up to 10 minutes.</p>
   </section>
-  <section>
+  <section class="wide">
     <h2>Where the videos come from</h2>
-    <div class="scroll"><table class="credits"><thead><tr><th>File on Wikimedia Commons</th><th>Author</th><th>Licence</th><th>Changes</th></tr></thead><tbody id="credits"></tbody></table></div>
+    <div class="scroll" tabindex="0"><table class="credits"><thead><tr><th>File on Wikimedia Commons</th><th>Author</th><th>Licence</th><th>Changes</th></tr></thead><tbody id="credits"></tbody></table></div>
   </section>
-  <footer>Model: SigLIP 2 base (Google, Apache-2.0), ONNX version by onnx-community, its word table cut down to Latin script. Type: Archivo and Sedgwick Ave (OFL). <a href="https://github.com/tranlynhathao/VN-Video-Moment-Search">Source code and how it was measured</a>.</footer>
+  <footer>Model: SigLIP 2 base (Google, Apache-2.0), ONNX version by onnx-community, its word table cut down to Latin script. Type: Archivo (OFL). <a href="https://github.com/tranlynhathao/VN-Video-Moment-Search">Source code and how it was measured</a>.</footer>
 </div>
+</main>
+
+<div id="peek" aria-hidden="true" hidden><i></i><b></b></div>
 <script type="module" src="app.js"></script>
 <script type="module" src="lib/measured.js"></script>
 </body>

@@ -36,8 +36,8 @@ for key, meta in sources.items():
     f = np.load(feats / f"{key}.npz")
     n = len(f["v"])
     keys = m.uniform_keyframes(n, max(1, round(n / 4)))
-    frames(key, keys, 160, web / "data" / "thumbs" / f"{key}.jpg", 72)   # the film on the table
-    frames(key, keys, 320, web / "data" / "frames" / f"{key}.webp", 66)  # under the magnifier
+    frames(key, keys, 160, web / "data" / "thumbs" / f"{key}.jpg", 72)   # the strips
+    frames(key, keys, 320, web / "data" / "frames" / f"{key}.webp", 66)  # larger frames
     blocks.append(f["v"][keys].astype("<f4"))
     videos.append({"id": key, "n": n, "duration": round(float(f["dur"]), 2), "offset": offset, "count": len(keys), **meta})
     offset += len(keys)

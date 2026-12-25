@@ -45,16 +45,16 @@ const film = (counts, names) => {
 const line = (html) => Object.assign(document.createElement("p"), { innerHTML: html });
 document.getElementById("tally").append(
   film([here.sure[0], here.maybe[0], here.no[0]], ["moment", "video", ""]),
-  line(`<b>${here.sure[1]} scenes that a video shows.</b> ${here.sure[0]} are circled (red frames), ${here.maybe[0]} are offered as a guess (lit) and ${here.no[0]} are wrongly refused (dark). The right video comes first for ${en.right_video_first[0]} of them.`),
+  line(`<b>${here.sure[1]} scenes that a video shows.</b> ${here.sure[0]} are marked as a match (red), ${here.maybe[0]} are offered as a guess (light) and ${here.no[0]} are wrongly refused (dark). The right video comes first for ${en.right_video_first[0]} of them.`),
   film([away.no[0], away.maybe[0], away.sure[0]], ["", "video", "moment"]),
-  line(`<b>${away.no[1]} scenes that no video shows.</b> ${away.no[0]} are refused (dark), ${away.maybe[0]} get a guess (lit) and ${away.sure[0]} are wrongly circled (red).`),
+  line(`<b>${away.no[1]} scenes that no video shows.</b> ${away.no[0]} are refused (dark), ${away.maybe[0]} ${away.maybe[0] === 1 ? "gets" : "get"} a guess (light) and ${away.sure[0]} are wrongly marked as a match (red).`),
 );
 const whole = ([k, n, share, low, high]) => [share, low, high];
 table("t-scenes", ["Short questions, such as “locomotive” or “tornado”", "English", "Vietnamese"], [
   ["Right video first", whole(en.right_video_first), whole(viet.right_video_first)],
-  ["In a video: circled, or offered as a guess", ...[en, viet].map((x) => pct(x.in_a_video.sure[2] + x.in_a_video.maybe[2]))],
+  ["In a video: marked, or offered as a guess", ...[en, viet].map((x) => pct(x.in_a_video.sure[2] + x.in_a_video.maybe[2]))],
   ["In no video: refused", whole(en.in_no_video.no), whole(viet.in_no_video.no)],
-  ["In no video, yet circled as certain", whole(en.in_no_video.sure), whole(viet.in_no_video.sure)],
+  ["In no video, yet marked as a match", whole(en.in_no_video.sure), whole(viet.in_no_video.sure)],
 ]);
 const m = site.moments;
 table("t-site", ["The exact moment, 40 longer sentences", "English", "Vietnamese", "Random scores"], [
