@@ -150,6 +150,9 @@ td small { display: block; font-weight: 400; font-size: var(--small); color: var
 }
 /* Two strips to a row, so that most or all videos are in view at once. */
 @media (min-width: 1200px) and (min-height: 600px) {
+  /* one row, whatever the width of the letters: a second one would push the last videos out of view */
+  #examples { flex-wrap: nowrap; }
+  #examples button { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #wall { --label: 11rem; --row: 45px; --film: 23px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: var(--row); align-content: start; }
   .strip { height: auto; }
   .strip:nth-child(odd) { border-right: 1px solid var(--line); }

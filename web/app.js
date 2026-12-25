@@ -45,6 +45,7 @@ async function init() {
       Object.assign(document.createElement("button"), {
         type: "button",
         textContent: sentence,
+        title: sentence,
         onclick: () => {
           $("q").value = sentence;
           $("form").requestSubmit();

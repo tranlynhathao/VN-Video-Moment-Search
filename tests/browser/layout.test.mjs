@@ -57,9 +57,11 @@ const measure = (page) =>
     };
   });
 
-for (const [width, height] of [[1440, 900], [2560, 1355]]) {
-  test(`${width} by ${height}: no page scroll, every result in view, at most five type sizes up to 20 px`, async () => {
+// "wide letters": another system draws the same font a little wider, and nothing may fall out of view for that
+for (const [width, height, letters] of [[1440, 900], [2560, 1355], [1440, 900, "wide letters"]]) {
+  test(`${width} by ${height}${letters ? `, ${letters}` : ""}: no page scroll, every result in view, at most five type sizes up to 20 px`, async () => {
     const page = await open(width, height);
+    if (letters) await page.addStyleTag({ content: "body, button, input { letter-spacing: .03em !important }" });
     for await (const state of states(page)) {
       const got = await measure(page);
       assert.deepEqual([got.width, got.height], [width, height], state);
