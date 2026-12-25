@@ -4,7 +4,7 @@ Type a sentence in Vietnamese, such as "thác nước đổ trắng xóa" (white
 
 **Live demo:** https://tranlynhathao.github.io/VN-Video-Moment-Search/
 
-The page opens on a finished search. Six sample sentences have their text vectors stored with the page, so they answer without loading the model. A sentence of your own loads the runtime, the tokenizer and the text model once, about 170 MB. You can also add a video from your own machine. It is not uploaded.
+The page is a light table. All 608 indexed frames lie on it as strips of film, a frame is as bright as its score, the eight best segments are circled, and a magnifier travels to the one you pick and opens into the video. It opens on a finished search. Six sample sentences have their text vectors stored with the page, so they answer without loading the model. A sentence of your own loads the runtime, the tokenizer and the text model once, about 170 MB. You can also add a video from your own machine. It is not uploaded.
 
 This is a second take on an earlier retrieval system, [AIC2025-Qualification](https://github.com/tranlynhathao/AIC2025-Qualification).
 

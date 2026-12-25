@@ -10,7 +10,24 @@ from PIL import Image
 
 import moments as m
 
-feats, web = Path(sys.argv[1]), Path("web")
+web = Path("web")
+
+
+def frames(key, seconds, width, target, quality):
+    """One picture per indexed second, ten in a row."""
+    height = width * 9 // 16
+    sheet = Image.new("RGB", (width * 10, height * ((len(seconds) + 9) // 10)))
+    for i, t in enumerate(seconds):
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", str(t), "-i", str(web / "videos" / f"{key}.mp4"),
+                                       "-frames:v", "1", "-vf", f"scale={width}:{height}:force_original_aspect_ratio=decrease",
+                                       "-f", "image2pipe", "-c:v", "png", "-"])
+        frame = Image.open(io.BytesIO(raw))
+        sheet.paste(frame, (i % 10 * width + (width - frame.width) // 2, i // 10 * height + (height - frame.height) // 2))
+    target.parent.mkdir(exist_ok=True)
+    sheet.save(target, quality=quality)
+
+
+feats = Path(sys.argv[1])
 report = json.loads(Path("eval/charades_test.json").read_text())
 _, alpha, radius = report["chosen_on_dev"]["uniform_4s"]
 sources = json.loads((web / "data" / "sources.json").read_text())
@@ -19,15 +36,8 @@ for key, meta in sources.items():
     f = np.load(feats / f"{key}.npz")
     n = len(f["v"])
     keys = m.uniform_keyframes(n, max(1, round(n / 4)))
-    sheet = Image.new("RGB", (160 * 10, 90 * ((len(keys) + 9) // 10)))
-    for i, t in enumerate(keys):   # one thumbnail per indexed second
-        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", str(t), "-i", str(web / "videos" / f"{key}.mp4"),
-                                       "-frames:v", "1", "-vf", "scale=160:90:force_original_aspect_ratio=decrease",
-                                       "-f", "image2pipe", "-c:v", "png", "-"])
-        frame = Image.open(io.BytesIO(raw))
-        sheet.paste(frame, (i % 10 * 160 + (160 - frame.width) // 2, i // 10 * 90 + (90 - frame.height) // 2))
-    (web / "data" / "thumbs").mkdir(exist_ok=True)
-    sheet.save(web / "data" / "thumbs" / f"{key}.jpg", quality=72)
+    frames(key, keys, 160, web / "data" / "thumbs" / f"{key}.jpg", 72)   # the film on the table
+    frames(key, keys, 320, web / "data" / "frames" / f"{key}.webp", 66)  # under the magnifier
     blocks.append(f["v"][keys].astype("<f4"))
     videos.append({"id": key, "n": n, "duration": round(float(f["dur"]), 2), "offset": offset, "count": len(keys), **meta})
     offset += len(keys)

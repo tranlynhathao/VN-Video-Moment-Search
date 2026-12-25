@@ -33,6 +33,14 @@ table("t-bench", ["Charades-STA, tìm trong một video", "Đúng ở hạng 1",
 ]);
 document.getElementById("n-bench").textContent =
   `${bench.videos} video giữ riêng, ${bench.queries} câu, chấm một lần; mốc giây do người làm bộ dữ liệu gán. Video của bộ này chỉ cho nghiên cứu nên không có trên trang.`;
+// Forty questions as forty frames: how many reached the right video, and how many the right segment.
+const share = (rate) => Math.round(rate * site.queries);
+const [video, moment] = [share(site.results["video@1"][0]), share(site.results["R1@0.5"][0])];
+const film = Object.assign(document.createElement("div"), { className: "film", ariaHidden: "true" });
+for (let i = 0; i < site.queries; i++) film.append(Object.assign(document.createElement("i"), { className: i < moment ? "moment" : i < video ? "video" : "" }));
+const words = document.createElement("p");
+words.innerHTML = `Trên kho video của trang, kết quả đầu tiên đúng video ở <b>${video} trên ${site.queries} câu</b> (khung sáng). Đúng cả đoạn chỉ ở <b>${moment} câu</b> (khung viền đỏ).`;
+document.getElementById("tally").append(film, words);
 table("t-site", ["Kho video của trang, tìm qua mọi video", "Trang này", "Chấm ngẫu nhiên"], [
   ["Đúng video ở hạng 1", site.results["video@1"], pct(site.random_scores["video@1"])],
   ["Đúng video trong 5 hạng", site.results["video@5"], pct(site.random_scores["video@5"])],
