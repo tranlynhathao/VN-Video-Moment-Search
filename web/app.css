@@ -145,18 +145,18 @@ td small { display: block; font-weight: 400; font-size: var(--small); color: var
   body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
   main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   main > * { flex: 1; min-height: 0; }
-  #search { grid-template-rows: auto minmax(0, 55fr) minmax(0, 45fr); }
+  #search { grid-template-rows: auto minmax(0, 54fr) minmax(0, 46fr); }
   #accuracy { overflow-y: auto; }
 }
 /* Two strips to a row, so that most or all videos are in view at once. */
 @media (min-width: 1200px) and (min-height: 600px) {
-  #wall { --label: 11rem; --row: 48px; --film: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: var(--row); align-content: start; }
+  #wall { --label: 11rem; --row: 45px; --film: 23px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: var(--row); align-content: start; }
   .strip { height: auto; }
   .strip:nth-child(odd) { border-right: 1px solid var(--line); }
   .strip::before, .strip > i { height: var(--film); }
-  .strip .name { top: 4px; }
-  .about { top: 23px; }
-  .trace { top: calc(var(--film) + 9px); height: calc(var(--row) - var(--film) - 13px); }
+  .strip .name { top: 3px; }
+  .about { top: 21px; }
+  .trace { top: calc(var(--film) + 9px); height: calc(var(--row) - var(--film) - 12px); }
   .mark { height: calc(var(--film) + 4px); }
 }
 @media (min-width: 1900px) and (min-height: 1100px) {
