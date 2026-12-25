@@ -60,8 +60,8 @@ export function createWall(root, marks, spacing) {
     marks.setAttribute("viewBox", `0 0 ${width} ${height}`);
   }
 
-  // Brightness is the match score; the light spreads outwards from the best frame.
-  function expose(query, best) {
+  // Brightness is the match score; the light spreads outwards from the best frame. When nothing fits, all film stays dark.
+  function expose(query, best, found) {
     const scores = frames.map((f) => (f.score = f.video.reading ? -1 : f.video.vectors[f.k].reduce((a, x, i) => a + x * query[i], 0)));
     const sorted = [...scores].sort((a, b) => a - b);
     const lo = sorted[Math.floor(sorted.length * 0.55)];
@@ -69,7 +69,7 @@ export function createWall(root, marks, spacing) {
     for (const f of frames) {
       const t = Math.min(1, Math.max(0, (f.score - lo) / (hi - lo || 1)));
       f.el.style.transitionDelay = `${Math.min(420, Math.hypot(f.x - best.x, f.y - best.y) * 0.45)}ms`;
-      f.el.style.opacity = (0.34 + 0.66 * t).toFixed(3);
+      f.el.style.opacity = found ? (0.34 + 0.66 * t).toFixed(3) : "0.3";
     }
   }
 
@@ -84,14 +84,15 @@ export function createWall(root, marks, spacing) {
     return got[Math.floor((got.length - 1) / 2)];
   };
 
-  // A loop drawn by hand round each run of frames; a segment cut by the end of a row gets two.
-  function circle(hits) {
+  // A loop drawn by hand round each run of frames; a segment cut by the end of a row gets two. A guess gets a broken line.
+  function circle(hits, sure) {
     marks.replaceChildren();
     return hits.map((hit, rank) => {
       const runs = new Map();
       for (const f of inside(hit)) runs.set(f.line, [...(runs.get(f.line) ?? []), f]);
       const group = document.createElementNS(NS, "g");
       group.style.setProperty("--wait", `${260 + rank * 110}ms`);
+      group.toggleAttribute("data-guess", hit.score < sure);
       for (const run of runs.values()) {
         const path = document.createElementNS(NS, "path");
         path.setAttribute("d", loop(run[0].x - grid.fw / 2, run[0].y - grid.fh / 2, run.length * grid.fw, grid.fh, rank + run[0].line * 7));

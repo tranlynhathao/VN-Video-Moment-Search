@@ -1,6 +1,7 @@
-// The page in a real browser. The first two tests need no model and run in CI. LIVE=1 adds the comparison with
-// the real model, which downloads it from the page and from Hugging Face.
+// The page in a real browser. LIVE=1 adds two tests that run
+// the real model, which is downloaded from the page and from Hugging Face.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test, before, after } from "node:test";
 import { chromium } from "playwright";
 import { serve } from "../server.mjs";
@@ -39,8 +40,8 @@ const assertNoModel = ({ requests, workers }) => {
 test("the page opens on a finished search and plays the best moment", async () => {
   const session = await fresh();
   const { page } = session;
-  assert.equal(await page.inputValue("#q"), "thác nước đổ trắng xóa");
-  assert.equal(await page.locator("#results li").count(), 8);
+  assert.equal(await page.inputValue("#q"), "white water pouring over a waterfall");
+  assert.ok((await page.locator("#results li").count()) >= 1);
   const { start, end } = await page.locator("#results li").first().evaluate((li) => ({ start: li.hit.start, end: li.hit.end }));
   await page.waitForFunction(() => !document.getElementById("player").paused);
   const now = await page.evaluate(() => document.getElementById("player").currentTime);
@@ -69,7 +70,7 @@ test("the table holds every indexed frame, and the loops lie on the frames of th
     indexed: (await (await fetch("data/index.json")).json()).videos.reduce((a, v) => a + v.count, 0),
   }));
   assert.equal(frames, indexed);
-  assert.equal(await page.locator("#marks g").count(), 8);
+  assert.equal(await page.locator("#marks g").count(), await page.locator("#results li").count());
   // The first loop must surround the brightest film: its frames are lit more than the median frame.
   const [marked, median] = await page.evaluate(() => {
     const box = document.querySelector("#marks g path").getBoundingClientRect();
@@ -100,12 +101,23 @@ test("every sample gives results without any model request", async () => {
   const session = await fresh();
   const { page } = session;
   const buttons = page.locator("#examples button");
-  assert.equal(await buttons.count(), 6);
-  for (let i = 0; i < 6; i++) {
+  assert.equal(await buttons.count(), 7);
+  for (let i = 0; i < 7; i++) {
     await page.evaluate(() => (document.getElementById("status").textContent = ""));
     await buttons.nth(i).click();
-    await page.waitForFunction(() => document.getElementById("status").textContent.includes("Câu mẫu đã tính sẵn"));
-    assert.equal(await page.locator("#results li").count(), 8);
+    await page.waitForFunction(() => document.getElementById("status").textContent.includes("without the model"));
+    const there = (await buttons.nth(i).textContent()) !== "a wedding couple cutting a cake";
+    const { shown, low, high, sure, maybe } = await page.evaluate(async () => {
+      const { sure, maybe } = await (await fetch("data/index.json")).json();
+      const scores = [...document.querySelectorAll("#results li")].map((li) => li.hit.score);
+      return { shown: scores.length, low: Math.min(...scores), high: Math.max(...scores), sure, maybe };
+    });
+    assert.equal(shown > 0, there);
+    if (there) assert.ok(low >= maybe && high >= sure, `${low} to ${high}`);
+    // The answer for a scene that no video shows: a note, no loops, no picture.
+    assert.equal(await page.locator("#absent").isVisible(), !there);
+    assert.equal(await page.locator("#loupe").isVisible(), there);
+    assert.equal(await page.locator("#marks g").count(), shown);
   }
   assertNoModel(session);
   assert.deepEqual(session.errors, []);
@@ -125,11 +137,11 @@ test("a video of the viewer's own is laid on top of the table and can be found",
   await page.locator("#results li").first().waitFor();
   const before = await page.locator(".strip > i").count();
   await page.setInputFiles("#own", new URL("../../web/videos/elephant.mp4", import.meta.url).pathname);
-  await page.waitForFunction(() => document.getElementById("own-status").textContent.includes("trên cùng của bàn"));
+  await page.waitForFunction(() => document.getElementById("own-status").textContent.includes("at the top of the table"));
   assert.equal(await page.locator(".strip > i").count(), before + 12);
   assert.equal(await page.locator(".strip .name").first().textContent(), "elephant");
   assert.equal(await page.locator(".strip").first().locator("i").evaluateAll((all) => all.filter((el) => el.style.background.includes("data:image")).length), 12);
-  await page.fill("#q", "con voi nào đó");
+  await page.fill("#q", "some elephant");
   await page.click("#go");
   await page.waitForFunction(() => document.getElementById("title").textContent === "elephant");
   assert.ok((await page.evaluate(() => document.getElementById("player").src)).startsWith("blob:"));
@@ -142,10 +154,35 @@ test("a sample changed by one letter goes to the model", async () => {
   await context.route("**/models/**", (route) => route.abort());
   await context.route(/huggingface\.co/, (route) => route.abort());
   const wanted = context.waitForEvent("request", (r) => r.url().includes("/models/") || r.url().includes("jsdelivr"));
-  await page.fill("#q", "thác nước đổ trắng xóá");
+  await page.fill("#q", "white water pouring over a waterfalls");
   await page.click("#go");
   await wanted;
   assert.equal(session.workers.length, 1);
+  await context.close();
+});
+
+test("typed questions get the answers of the study", { skip: !process.env.LIVE, timeout: 900_000 }, async () => {
+  const read = (path) => readFileSync(new URL(`../../eval/${path}`, import.meta.url), "utf8");
+  const study = JSON.parse(read("site.json")).per_scene;
+  const rows = read("scenes.tsv").trim().split("\n").slice(1).map((r) => r.split("\t"));
+  const asked = rows.filter((r) => r[3] === "final").map((r) => [r[0], study.en[r[0]][0]]);
+  for (const r of rows) if (["a tiger hunting its prey", "elephant"].includes(r[0])) asked.push([r[0], study.en[r[0]][0]], [r[1], study.vi[r[1]][0]]);
+  const { context, page, errors } = await fresh({ reducedMotion: "reduce" });
+  const differ = [];
+  for (const [question, verdict] of asked) {
+    await page.fill("#q", question);
+    await page.evaluate(() => (document.getElementById("status").textContent = ""));
+    await page.click("#go");
+    await page.waitForFunction(() => document.getElementById("status").textContent.includes("read by the model") && !document.getElementById("go").disabled, null, { timeout: 600_000 });
+    const got = await page.evaluate(async () => {
+      const guesses = [...document.querySelectorAll("#marks g")].map((g) => g.hasAttribute("data-guess"));
+      return !guesses.length ? "no" : guesses[0] ? "maybe" : "sure";
+    });
+    if (got !== verdict) differ.push(`${question}: ${got}, not ${verdict}`);
+  }
+  console.log(`${asked.length} questions typed, ${differ.length} answers differ from the study ${differ.join("; ")}`);
+  assert.ok(differ.length <= 2);
+  assert.deepEqual(errors, []);
   await context.close();
 });
 
@@ -183,7 +220,7 @@ test("stored vectors rank exactly as the live model does", { skip: !process.env.
     }
     return out;
   });
-  assert.equal(rows.length, 6);
+  assert.equal(rows.length, 7);
   for (const row of rows) {
     console.log(`${row.sentence} | first: ${row.stored[0]} | largest vector difference ${row.diff}`);
     assert.equal(row.stored.length, 10);

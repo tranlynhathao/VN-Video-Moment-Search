@@ -1,0 +1,445 @@
+{
+ "labelling": "One pass over contact sheets (one frame every 4 s), written before the model was run on these videos; no second person has checked it. Times are within about 4 s.",
+ "queries": [
+  {
+   "video": "shibuya",
+   "query": "a crowd crossing a large intersection at dusk",
+   "gold": [
+    [
+     32.0,
+     80.0
+    ]
+   ]
+  },
+  {
+   "video": "shibuya",
+   "query": "buses and cars driving through an intersection while the crosswalk is still empty",
+   "gold": [
+    [
+     0.0,
+     28.0
+    ]
+   ]
+  },
+  {
+   "video": "bridge",
+   "query": "a blue and white bus parked by a snowy kerb",
+   "gold": [
+    [
+     50.0,
+     63.0
+    ]
+   ]
+  },
+  {
+   "video": "bridge",
+   "query": "a big pile of snow by the roadside",
+   "gold": [
+    [
+     16.0,
+     28.0
+    ]
+   ]
+  },
+  {
+   "video": "bridge",
+   "query": "a rubbish bin fixed to a post in the snow",
+   "gold": [
+    [
+     8.0,
+     12.0
+    ],
+    [
+     28.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "crossing",
+   "query": "a sign that explains how to press the button to cross the road",
+   "gold": [
+    [
+     4.0,
+     40.0
+    ],
+    [
+     52.0,
+     128.0
+    ],
+    [
+     148.0,
+     164.0
+    ]
+   ]
+  },
+  {
+   "video": "crossing",
+   "query": "a white pickup truck on a city street",
+   "gold": [
+    [
+     44.0,
+     48.0
+    ]
+   ]
+  },
+  {
+   "video": "crossing",
+   "query": "pedestrians walking over a crosswalk in the sun",
+   "gold": [
+    [
+     136.0,
+     148.0
+    ]
+   ]
+  },
+  {
+   "video": "pottery",
+   "query": "a potter kneading a lump of clay that is not yet a pot",
+   "gold": [
+    [
+     0.0,
+     48.0
+    ]
+   ]
+  },
+  {
+   "video": "pottery",
+   "query": "a clay pot that has taken shape, with a wide round mouth",
+   "gold": [
+    [
+     200.0,
+     240.0
+    ]
+   ]
+  },
+  {
+   "video": "eggcake",
+   "query": "pouring egg mixed with vegetables into a pan",
+   "gold": [
+    [
+     20.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "video": "eggcake",
+   "query": "a golden brown egg cake in a pan",
+   "gold": [
+    [
+     36.0,
+     92.0
+    ]
+   ]
+  },
+  {
+   "video": "eggcake",
+   "query": "a pan of meatballs in red sauce",
+   "gold": [
+    [
+     160.0,
+     222.0
+    ]
+   ]
+  },
+  {
+   "video": "eggcake",
+   "query": "a plate of green vegetables next to the stove",
+   "gold": [
+    [
+     168.0,
+     204.0
+    ]
+   ]
+  },
+  {
+   "video": "harvest",
+   "query": "a combine harvester working near a forest",
+   "gold": [
+    [
+     4.0,
+     64.0
+    ]
+   ]
+  },
+  {
+   "video": "harvest",
+   "query": "a tractor pulling a trailer across a field under a cloudy sky",
+   "gold": [
+    [
+     64.0,
+     100.0
+    ]
+   ]
+  },
+  {
+   "video": "harvest",
+   "query": "a field seen from above with a dirt road running diagonally",
+   "gold": [
+    [
+     108.0,
+     131.0
+    ]
+   ]
+  },
+  {
+   "video": "snow",
+   "query": "workers in high-visibility jackets fitting chains to a wheel",
+   "gold": [
+    [
+     16.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "video": "snow",
+   "query": "inside the cab of a snow plough",
+   "gold": [
+    [
+     56.0,
+     92.0
+    ]
+   ]
+  },
+  {
+   "video": "snow",
+   "query": "a snow blower throwing snow high into the air",
+   "gold": [
+    [
+     120.0,
+     134.0
+    ]
+   ]
+  },
+  {
+   "video": "snow",
+   "query": "a yellow wheel wrapped in chains",
+   "gold": [
+    [
+     136.0,
+     140.0
+    ]
+   ]
+  },
+  {
+   "video": "artemis",
+   "query": "a rocket standing on the launch pad at night before lift-off",
+   "gold": [
+    [
+     0.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "video": "artemis",
+   "query": "bright flames as a rocket leaves the pad at night",
+   "gold": [
+    [
+     40.0,
+     72.0
+    ]
+   ]
+  },
+  {
+   "video": "artemis",
+   "query": "a column of smoke left after the rocket has gone",
+   "gold": [
+    [
+     80.0,
+     112.0
+    ]
+   ]
+  },
+  {
+   "video": "antares",
+   "query": "a rocket lifting off under a cloudy sky",
+   "gold": [
+    [
+     8.0,
+     24.0
+    ],
+    [
+     192.0,
+     212.0
+    ]
+   ]
+  },
+  {
+   "video": "antares",
+   "query": "a launch pad covered in fire and smoke, close up",
+   "gold": [
+    [
+     100.0,
+     112.0
+    ]
+   ]
+  },
+  {
+   "video": "antares",
+   "query": "a rocket standing in thick fog",
+   "gold": [
+    [
+     112.0,
+     182.0
+    ]
+   ]
+  },
+  {
+   "video": "station",
+   "query": "an astronaut in a spacesuit outside in space",
+   "gold": [
+    [
+     44.0,
+     48.0
+    ]
+   ]
+  },
+  {
+   "video": "station",
+   "query": "a hurricane seen from space",
+   "gold": [
+    [
+     40.0,
+     44.0
+    ]
+   ]
+  },
+  {
+   "video": "workout",
+   "query": "an astronaut exercising inside a space station",
+   "gold": [
+    [
+     40.0,
+     112.0
+    ]
+   ]
+  },
+  {
+   "video": "whale",
+   "query": "a mother whale and her calf swimming, seen from above",
+   "gold": [
+    [
+     28.0,
+     44.0
+    ],
+    [
+     52.0,
+     64.0
+    ],
+    [
+     72.0,
+     100.0
+    ],
+    [
+     120.0,
+     136.0
+    ]
+   ]
+  },
+  {
+   "video": "quay",
+   "query": "a shell-shaped opera house beside a harbour full of boats",
+   "gold": [
+    [
+     0.0,
+     144.0
+    ]
+   ]
+  },
+  {
+   "video": "dogs",
+   "query": "dogs playing and wrestling with each other",
+   "gold": [
+    [
+     84.0,
+     108.0
+    ]
+   ]
+  },
+  {
+   "video": "dogs",
+   "query": "a stream with large rocks",
+   "gold": [
+    [
+     0.0,
+     16.0
+    ]
+   ]
+  },
+  {
+   "video": "elephant",
+   "query": "a baby elephant lying on red soil",
+   "gold": [
+    [
+     0.0,
+     12.0
+    ],
+    [
+     16.0,
+     28.0
+    ],
+    [
+     36.0,
+     46.0
+    ]
+   ]
+  },
+  {
+   "video": "train",
+   "query": "a passenger train with a purple stripe arriving at a platform",
+   "gold": [
+    [
+     0.0,
+     56.0
+    ]
+   ]
+  },
+  {
+   "video": "train",
+   "query": "a yellow and black freight locomotive",
+   "gold": [
+    [
+     140.0,
+     174.0
+    ]
+   ]
+  },
+  {
+   "video": "falls",
+   "query": "a waterfall crashing down in white foam",
+   "gold": [
+    [
+     40.0,
+     124.0
+    ]
+   ]
+  },
+  {
+   "video": "falls",
+   "query": "a brown river running through a forest, seen from above",
+   "gold": [
+    [
+     16.0,
+     36.0
+    ],
+    [
+     124.0,
+     140.0
+    ]
+   ]
+  },
+  {
+   "video": "quay",
+   "query": "a harbour seen from above with the wakes of boats",
+   "gold": [
+    [
+     0.0,
+     144.0
+    ]
+   ]
+  }
+ ]
+}

@@ -5,14 +5,15 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { serve } from "../tests/server.mjs";
 
-// The first one is shown when the page opens. Each names a clear scene in a different video.
+// The first one is shown when the page opens. Six name a clear scene in a different video; the last names one that no video shows.
 const SENTENCES = [
-  "thác nước đổ trắng xóa",
-  "đám đông băng qua ngã tư",
-  "bàn tay nặn nồi đất sét",
-  "tên lửa rời bệ phóng trong đêm",
-  "voi con nằm nghỉ",
-  "cá voi mẹ và con bơi, nhìn từ trên cao",
+  "white water pouring over a waterfall",
+  "a crowd crossing a big intersection",
+  "hands shaping a clay pot",
+  "a rocket leaving the launch pad at night",
+  "a baby elephant lying down to rest",
+  "a mother whale and her calf, seen from above",
+  "a wedding couple cutting a cake",
 ];
 const web = new URL("../web/", import.meta.url);
 const sha = (...parts) => parts.reduce((h, p) => h.update(p), createHash("sha256")).digest("hex");

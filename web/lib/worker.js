@@ -14,7 +14,7 @@ async function bytes(url, label) {
   let res = await cache?.match(url);
   if (!res) {
     res = await fetch(url);
-    if (!res.ok) throw new Error(`Không tải được ${label} (mã ${res.status}).`);
+    if (!res.ok) throw new Error(`Could not download ${label} (status ${res.status}).`);
     await cache?.put(url, res.clone()).catch(() => {});
   }
   const chunks = [];
@@ -31,12 +31,12 @@ async function bytes(url, label) {
 
 async function loadText() {
   const base = new URL("../models/", import.meta.url).href;
-  const info = JSON.parse(new TextDecoder().decode(await bytes(base + "vocab.json", "bảng từ")));
-  const json = JSON.parse(new TextDecoder().decode(await bytes(HUB + "tokenizer.json", "bộ tách từ")));
+  const info = JSON.parse(new TextDecoder().decode(await bytes(base + "vocab.json", "the word table")));
+  const json = JSON.parse(new TextDecoder().decode(await bytes(HUB + "tokenizer.json", "the tokenizer")));
   tokenize = createTokenizer(json);
   remap = createRemap(json, info.kept);
   const parts = [];
-  for (let i = 0; i < info.parts; i++) parts.push(await bytes(`${base}text.onnx.part${i}`, `mô hình chữ ${i + 1}/${info.parts}`));
+  for (let i = 0; i < info.parts; i++) parts.push(await bytes(`${base}text.onnx.part${i}`, `the text model, part ${i + 1} of ${info.parts}`));
   const model = new Uint8Array(parts.reduce((a, p) => a + p.length, 0));
   parts.reduce((at, p) => (model.set(p, at), at + p.length), 0);
   text = await ort.InferenceSession.create(model, { executionProviders: ["wasm"] });
@@ -52,7 +52,7 @@ const handlers = {
     return normalise(out.pooler_output.data);
   },
   async image({ rgba }) {
-    vision ??= await ort.InferenceSession.create(await bytes(HUB + "onnx/vision_model_quantized.onnx", "mô hình ảnh"), { executionProviders: ["wasm"] });
+    vision ??= await ort.InferenceSession.create(await bytes(HUB + "onnx/vision_model_quantized.onnx", "the image model"), { executionProviders: ["wasm"] });
     const x = new Float32Array(3 * SIZE * SIZE);
     for (let p = 0; p < SIZE * SIZE; p++) for (let c = 0; c < 3; c++) x[c * SIZE * SIZE + p] = rgba[p * 4 + c] / 127.5 - 1;
     const out = await vision.run({ pixel_values: new ort.Tensor("float32", x, [1, 3, SIZE, SIZE]) });

@@ -43,6 +43,8 @@ for key, meta in sources.items():
     offset += len(keys)
 np.concatenate(blocks).tofile(web / "data" / "index.bin")
 config = {"spacing": 4, "alpha": alpha, "radius": radius, "dim": 768,
-          "template": report["vietnamese"]["template_chosen_on_dev"], "videos": videos}
+          "template": report["vietnamese"]["template_chosen_on_dev"],
+          "sure": 0.119, "maybe": 0.104,   # chosen on the "choose" scenes of eval/scenes.tsv: scripts/eval_site.py
+          "videos": videos}
 (web / "data" / "index.json").write_text(json.dumps(config, ensure_ascii=False, indent=1))
 print(len(videos), "videos", offset, "keyframes", round(sum(v["duration"] for v in videos) / 60, 1), "minutes")

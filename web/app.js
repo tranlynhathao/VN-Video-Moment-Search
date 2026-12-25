@@ -16,7 +16,7 @@ const DOWNLOAD_MB = 170;
 function startWorker() {
   worker = new Worker("./lib/worker.js", { type: "module" });
   worker.onmessage = ({ data }) => {
-    if (data.type === "progress") return status(`Đang tải ${data.label}: ${data.mb} MB`);
+    if (data.type === "progress") return status(`Downloading ${data.label}: ${data.mb} MB`);
     const { resolve, reject } = waiting.get(data.id);
     waiting.delete(data.id);
     data.error ? reject(new Error(data.error)) : resolve(data.result);
@@ -35,7 +35,7 @@ function status(message, error = false) {
 
 async function init() {
   [{ config, videos }, examples] = await Promise.all([loadIndex(document.baseURI), loadExamples(document.baseURI)]);
-  $("count").textContent = `${videos.length} video, ${Math.round(videos.reduce((a, v) => a + v.duration, 0) / 60)} phút`;
+  $("count").textContent = `${videos.length} videos, ${Math.round(videos.reduce((a, v) => a + v.duration, 0) / 60)} minutes,`;
   // Table order: the strips of the opening search lie on top, the rest alternate in colour.
   const order = ["falls", "whale", "pottery", "artemis", "shibuya", "elephant", "harvest", "train", "eggcake", "snow", "dogs", "antares", "quay", "workout", "station", "crossing", "bridge"];
   videos.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
@@ -90,33 +90,43 @@ async function run(sentence, { play = true, scroll = true } = {}) {
     const stored = Boolean(vector);
     if (!stored) {
       await ensureModel();
-      status("Đang soi…");
+      status("Looking…");
       vector = await ask("text", { sentence: config.template.replace("{}", sentence.toLowerCase()) });
     }
     query = vector;
-    hits = search(videos.filter((v) => !v.reading), query, config);
-    const source = stored
-      ? `Câu mẫu đã tính sẵn, không tải mô hình; câu tự gõ cần tải khoảng ${DOWNLOAD_MB} MB một lần.`
-      : "Câu này được tính bằng mô hình trên máy bạn.";
-    status(`Khung càng sáng càng khớp, ${hits.length} đoạn gần nhất được khoanh. ${source} Luôn có kết quả, kể cả khi không video nào có cảnh bạn tả.`);
+    const nearest = search(videos.filter((v) => !v.reading), query, config);
+    hits = nearest.filter((hit) => hit.score >= config.maybe);
+    const sure = hits.filter((hit) => hit.score >= config.sure).length;
+    const source = stored ? `Samples are answered without the model; your own words download it once, about ${DOWNLOAD_MB} MB.` : "Your words were read by the model on your computer.";
+    const moments = (n) => (n === 1 ? "One moment fits" : `${n} moments fit`);
+    status(`${sure ? `${moments(sure)}.${hits.length > sure ? " A broken line marks a guess." : ""}`
+      : hits.length ? "Not sure: a broken line marks the closest, but this scene may not be here at all."
+      : `No video here shows “${sentence}”, so nothing is circled.`} ${source}`);
     for (const b of $("examples").children) b.setAttribute("aria-pressed", String(b.textContent === sentence));
-    results();
-    await open(hits[0].video, hits[0], play, undefined, scroll);
+    $("absent").hidden = hits.length > 0;
+    $("absent").firstChild.textContent = `“${sentence}”`;
+    results(nearest[0]);
+    if (hits.length) await open(hits[0].video, hits[0], play, undefined, scroll);
+    else {
+      turn++;
+      $("player").pause();
+      $("loupe").hidden = true;
+    }
   } catch (e) {
-    status(`${e.message} Bấm Soi để thử lại.`, true);
+    status(`${e.message} Press Look to try again.`, true);
   } finally {
     $("go").disabled = false;
   }
 }
 
-function results() {
-  wall.expose(query, wall.middle(hits[0]));
-  const places = wall.circle(hits);
+function results(nearest) {
+  wall.expose(query, wall.middle(nearest), hits.length > 0);
+  const places = wall.circle(hits, config.sure);
   $("results").replaceChildren(
     ...hits.map((hit, rank) => {
       const li = document.createElement("li");
       const button = Object.assign(document.createElement("button"), { type: "button", textContent: rank + 1, onclick: () => open(hit.video, hit, true) });
-      button.setAttribute("aria-label", `Đoạn ${rank + 1}: ${shortTitle(hit.video.title)}, từ ${clock(hit.start)} đến ${clock(hit.end)}`);
+      button.setAttribute("aria-label", `Moment ${rank + 1}: ${shortTitle(hit.video.title)}, from ${clock(hit.start)} to ${clock(hit.end)}`);
       button.style.setProperty("--wait", `${420 + rank * 110}ms`);
       li.style.transform = `translate(${places[rank].x}px, ${places[rank].y}px)`;
       li.append(button);
@@ -145,7 +155,7 @@ async function open(video, hit, play, frame = wall.middle(hit), scroll = true) {
     changed ? player.addEventListener("loadedmetadata", go, { once: true }) : go();
   });
   $("title").textContent = shortTitle(video.title);
-  $("span").textContent = hit ? `${clock(hit.start)} – ${clock(hit.end)}, đoạn ${hits.indexOf(hit) + 1} trên ${hits.length}` : `từ ${clock(at)}`;
+  $("span").textContent = hit ? `${clock(hit.start)} – ${clock(hit.end)}, moment ${hits.indexOf(hit) + 1} of ${hits.length}` : `from ${clock(at)}`;
   for (const li of $("results").children) {
     const now = li.hit === hit;
     li.firstChild.setAttribute("aria-current", String(now));
@@ -187,7 +197,7 @@ function draw() {
   g.fillRect((t / video.duration) * (w - 3 * scale), h * 0.18, 3 * scale, h * 0.76);
   canvas.setAttribute("aria-valuemax", String(Math.round(video.duration)));
   canvas.setAttribute("aria-valuenow", String(Math.round(t)));
-  canvas.setAttribute("aria-valuetext", `${clock(t)} trên ${clock(video.duration)}`);
+  canvas.setAttribute("aria-valuetext", `${clock(t)} of ${clock(video.duration)}`);
 }
 
 async function addVideo(file) {
@@ -196,13 +206,13 @@ async function addVideo(file) {
   const wait = (event) =>
     new Promise((resolve, reject) => {
       el.addEventListener(event, resolve, { once: true });
-      el.addEventListener("error", () => reject(new Error("Trình duyệt không đọc được tệp này.")), { once: true });
+      el.addEventListener("error", () => reject(new Error("The browser cannot read this file.")), { once: true });
     });
   $("own").disabled = true;
   try {
     await wait("loadeddata");
     const n = Math.floor(el.duration);
-    if (!(n >= 1 && n <= 600)) throw new Error("Chọn video dài từ 1 giây đến 10 phút.");
+    if (!(n >= 1 && n <= 600)) throw new Error("Choose a video between 1 second and 10 minutes long.");
     await ensureModel();
     const canvas = Object.assign(document.createElement("canvas"), { width: 224, height: 224 });
     const g = canvas.getContext("2d", { willReadFrequently: true });
@@ -225,10 +235,10 @@ async function addVideo(file) {
       tiles.push(small.toDataURL("image/jpeg", 0.8));
       paint(wall.frames.find((f) => f.video === own && f.k === i).el, own, i, keys.length);
       vectors.push(await ask("image", { rgba }, [rgba.buffer]));
-      $("own-status").textContent = `Đang đọc khung ${i + 1}/${keys.length}`;
+      $("own-status").textContent = `Reading frame ${i + 1} of ${keys.length}`;
     }
     own.reading = false;
-    $("own-status").textContent = `"${file.name}" đã nằm trên cùng của bàn. Video không rời khỏi máy bạn. Tả một cảnh rồi bấm Soi.`;
+    $("own-status").textContent = `"${file.name}" now lies at the top of the table. It has not left your computer. Describe a scene and press Look.`;
     status("");
   } catch (e) {
     const half = videos.findIndex((v) => v.src === url);
@@ -275,7 +285,7 @@ for (const ev of ["play", "pause"])
   $("player").addEventListener(ev, () => {
     const on = !$("player").paused;
     $("loupe").classList.toggle("playing", on);
-    $("play").setAttribute("aria-label", on ? "Dừng" : "Phát");
+    $("play").setAttribute("aria-label", on ? "Pause" : "Play");
   });
 let last = 0;
 $("player").addEventListener("timeupdate", () => {
@@ -291,7 +301,7 @@ $("player").addEventListener("seeked", () => ((last = $("player").currentTime), 
 // Puts marks, numbers and the open picture back in place after the strips have moved.
 function settle() {
   if (!hits.length) return;
-  const places = wall.circle(hits);
+  const places = wall.circle(hits, config.sure);
   [...$("results").children].forEach((li, i) => {
     li.style.transform = `translate(${places[i].x}px, ${places[i].y}px)`;
     li.mark = places[i].group;
@@ -310,4 +320,4 @@ addEventListener("resize", () => {
 });
 $("own").onchange = (e) => e.target.files[0] && addVideo(e.target.files[0]);
 
-init().catch(() => status("Không tải được chỉ mục video. Tải lại trang để thử lại.", true));
+init().catch(() => status("The video index did not load. Reload the page to try again.", true));
