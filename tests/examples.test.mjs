@@ -15,7 +15,7 @@ test("sample vectors match the sentences, the model files and the index template
   assert.equal(data.model.vocab_sha256, sha(read("models/vocab.json")));
   assert.ok(read("lib/worker.js").toString().includes(data.model.revision));
   assert.equal(data.template, index.template);
-  assert.equal(data.items.length, 6);
+  assert.equal(data.items.length, 7);
   for (const item of data.items) {
     assert.equal(item.sha256, sha(item.sentence), item.sentence);
     const bytes = Buffer.from(item.vector, "base64");

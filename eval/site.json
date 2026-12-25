@@ -1,283 +1,3163 @@
 {
- "queries": 40,
  "videos": 17,
- "labelling": "Một lượt gán từ tờ ảnh (một khung mỗi 4 giây), viết trước khi chạy mô hình trên kho này; chưa có người kiểm lại. Sai số mốc khoảng 4 giây.",
- "results": {
-  "video@1": [
-   0.75,
-   0.6,
-   0.875
-  ],
-  "video@5": [
-   0.9,
-   0.8,
-   0.975
-  ],
-  "R1@0.5": [
-   0.3,
-   0.15,
-   0.45
-  ],
-  "R5@0.5": [
-   0.45,
-   0.3,
-   0.6
-  ],
-  "start_inside@1": [
-   0.425,
-   0.275,
-   0.575
-  ]
- },
- "random_scores": {
-  "video@1": 0.061,
-  "video@5": 0.268,
-  "R1@0.5": 0.004,
-  "R5@0.5": 0.011,
-  "start_inside@1": 0.02
- },
- "start_error_median_s_when_video_right": 7.0,
- "n_video_right": 30,
- "per_query": [
-  {
-   "query": "đám đông băng qua ngã tư lớn lúc chập tối",
-   "video": "shibuya",
-   "video_at_1": true,
-   "moment_at_1": true
+ "sure": 0.119,
+ "maybe": 0.104,
+ "scenes": {
+  "en": {
+   "choose": {
+    "right_video_first": [
+     64,
+     70,
+     0.914,
+     0.825,
+     0.96
+    ],
+    "in_a_video": {
+     "sure": [
+      53,
+      70,
+      0.757,
+      0.645,
+      0.842
+     ],
+     "maybe": [
+      10,
+      70,
+      0.143,
+      0.079,
+      0.243
+     ],
+     "no": [
+      7,
+      70,
+      0.1,
+      0.049,
+      0.192
+     ]
+    },
+    "in_no_video": {
+     "sure": [
+      0,
+      90,
+      0.0,
+      0.0,
+      0.041
+     ],
+     "maybe": [
+      7,
+      90,
+      0.078,
+      0.038,
+      0.152
+     ],
+     "no": [
+      83,
+      90,
+      0.922,
+      0.848,
+      0.962
+     ]
+    },
+    "sure_and_right_video": [
+     50,
+     53,
+     0.943,
+     0.846,
+     0.981
+    ]
+   },
+   "final": {
+    "right_video_first": [
+     29,
+     32,
+     0.906,
+     0.758,
+     0.968
+    ],
+    "in_a_video": {
+     "sure": [
+      21,
+      32,
+      0.656,
+      0.483,
+      0.796
+     ],
+     "maybe": [
+      8,
+      32,
+      0.25,
+      0.133,
+      0.421
+     ],
+     "no": [
+      3,
+      32,
+      0.094,
+      0.032,
+      0.242
+     ]
+    },
+    "in_no_video": {
+     "sure": [
+      0,
+      42,
+      0.0,
+      0.0,
+      0.084
+     ],
+     "maybe": [
+      1,
+      42,
+      0.024,
+      0.004,
+      0.123
+     ],
+     "no": [
+      41,
+      42,
+      0.976,
+      0.877,
+      0.996
+     ]
+    },
+    "sure_and_right_video": [
+     21,
+     21,
+     1.0,
+     0.845,
+     1.0
+    ]
+   }
   },
-  {
-   "query": "xe buýt và ô tô chạy qua ngã tư, vạch qua đường còn vắng người",
-   "video": "shibuya",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "xe buýt màu xanh trắng đỗ sát vỉa hè phủ tuyết",
-   "video": "bridge",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "đống tuyết lớn bên lề đường",
-   "video": "bridge",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "thùng rác gắn trên cột giữa trời tuyết",
-   "video": "bridge",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "biển hướng dẫn bấm nút để sang đường",
-   "video": "crossing",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "xe bán tải màu trắng trên đường phố",
-   "video": "crossing",
-   "video_at_1": false,
-   "moment_at_1": false
-  },
-  {
-   "query": "người đi bộ băng qua vạch kẻ đường dưới trời nắng",
-   "video": "crossing",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "người thợ nhào cục đất sét, chưa thành hình nồi",
-   "video": "pottery",
-   "video_at_1": false,
-   "moment_at_1": false
-  },
-  {
-   "query": "chiếc nồi đất đã thành hình, miệng tròn rộng",
-   "video": "pottery",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "đổ trứng trộn rau vào chảo",
-   "video": "eggcake",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "chiếc bánh trứng chín vàng trong chảo",
-   "video": "eggcake",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "chảo thịt viên sốt đỏ",
-   "video": "eggcake",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "đĩa rau xanh đặt cạnh bếp",
-   "video": "eggcake",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "máy gặt đang thu hoạch gần rừng cây",
-   "video": "harvest",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "máy kéo kéo rơ moóc chạy trên ruộng dưới trời nhiều mây",
-   "video": "harvest",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "cánh đồng nhìn từ trên cao với con đường đất chạy chéo",
-   "video": "harvest",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "công nhân mặc áo phản quang lắp xích vào bánh xe",
-   "video": "snow",
-   "video_at_1": false,
-   "moment_at_1": false
-  },
-  {
-   "query": "bên trong buồng lái xe dọn tuyết",
-   "video": "snow",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "xe thổi tuyết phun tuyết lên cao",
-   "video": "snow",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "bánh xe màu vàng quấn xích",
-   "video": "snow",
-   "video_at_1": false,
-   "moment_at_1": false
-  },
-  {
-   "query": "tên lửa đứng trên bệ phóng trong đêm trước khi cất cánh",
-   "video": "artemis",
-   "video_at_1": false,
-   "moment_at_1": false
-  },
-  {
-   "query": "lửa sáng rực khi tên lửa rời bệ lúc ban đêm",
-   "video": "artemis",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "cột khói còn lại sau khi tên lửa đã bay đi",
-   "video": "artemis",
-   "video_at_1": false,
-   "moment_at_1": false
-  },
-  {
-   "query": "tên lửa phóng lên dưới bầu trời nhiều mây",
-   "video": "antares",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "bệ phóng chìm trong lửa và khói nhìn cận cảnh",
-   "video": "antares",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "tên lửa đứng trong sương mù mờ đục",
-   "video": "antares",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "phi hành gia mặc bộ đồ du hành ngoài không gian",
-   "video": "station",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "xoáy bão nhìn từ vũ trụ",
-   "video": "station",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "phi hành gia tập thể dục trong trạm vũ trụ",
-   "video": "workout",
-   "video_at_1": false,
-   "moment_at_1": false
-  },
-  {
-   "query": "cá voi mẹ và con bơi, nhìn từ trên cao",
-   "video": "whale",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "nhà hát con sò bên bến cảng có nhiều thuyền",
-   "video": "quay",
-   "video_at_1": false,
-   "moment_at_1": false
-  },
-  {
-   "query": "mấy con chó đùa giỡn vờn nhau",
-   "video": "dogs",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "con suối với những tảng đá lớn",
-   "video": "dogs",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "voi con nằm nghỉ trên đất đỏ",
-   "video": "elephant",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "tàu khách sọc tím tiến vào sân ga",
-   "video": "train",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "đầu máy tàu hàng màu vàng và đen",
-   "video": "train",
-   "video_at_1": false,
-   "moment_at_1": false
-  },
-  {
-   "query": "thác nước đổ trắng xóa",
-   "video": "falls",
-   "video_at_1": true,
-   "moment_at_1": false
-  },
-  {
-   "query": "dòng sông nước nâu chảy giữa rừng nhìn từ trên cao",
-   "video": "falls",
-   "video_at_1": true,
-   "moment_at_1": true
-  },
-  {
-   "query": "bến cảng nhìn từ trên cao với các vệt sóng sau tàu thuyền",
-   "video": "quay",
-   "video_at_1": false,
-   "moment_at_1": false
+  "vi": {
+   "choose": {
+    "right_video_first": [
+     50,
+     70,
+     0.714,
+     0.599,
+     0.807
+    ],
+    "in_a_video": {
+     "sure": [
+      46,
+      70,
+      0.657,
+      0.54,
+      0.758
+     ],
+     "maybe": [
+      14,
+      70,
+      0.2,
+      0.123,
+      0.308
+     ],
+     "no": [
+      10,
+      70,
+      0.143,
+      0.079,
+      0.243
+     ]
+    },
+    "in_no_video": {
+     "sure": [
+      3,
+      90,
+      0.033,
+      0.011,
+      0.093
+     ],
+     "maybe": [
+      14,
+      90,
+      0.156,
+      0.095,
+      0.244
+     ],
+     "no": [
+      73,
+      90,
+      0.811,
+      0.718,
+      0.879
+     ]
+    },
+    "sure_and_right_video": [
+     37,
+     49,
+     0.755,
+     0.619,
+     0.854
+    ]
+   },
+   "final": {
+    "right_video_first": [
+     19,
+     32,
+     0.594,
+     0.423,
+     0.745
+    ],
+    "in_a_video": {
+     "sure": [
+      13,
+      32,
+      0.406,
+      0.255,
+      0.577
+     ],
+     "maybe": [
+      11,
+      32,
+      0.344,
+      0.204,
+      0.517
+     ],
+     "no": [
+      8,
+      32,
+      0.25,
+      0.133,
+      0.421
+     ]
+    },
+    "in_no_video": {
+     "sure": [
+      1,
+      42,
+      0.024,
+      0.004,
+      0.123
+     ],
+     "maybe": [
+      3,
+      42,
+      0.071,
+      0.025,
+      0.19
+     ],
+     "no": [
+      38,
+      42,
+      0.905,
+      0.779,
+      0.962
+     ]
+    },
+    "sure_and_right_video": [
+     11,
+     14,
+     0.786,
+     0.524,
+     0.924
+    ]
+   }
   }
- ]
+ },
+ "moments": {
+  "labelling": "One pass over contact sheets (one frame every 4 s), written before the model was run on these videos; no second person has checked it. Times are within about 4 s.",
+  "en": {
+   "queries": 40,
+   "results": {
+    "video@1": [
+     0.925,
+     0.825,
+     1.0
+    ],
+    "video@5": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "R1@0.5": [
+     0.4,
+     0.25,
+     0.55
+    ],
+    "R5@0.5": [
+     0.575,
+     0.425,
+     0.725
+    ],
+    "start_inside@1": [
+     0.525,
+     0.375,
+     0.675
+    ]
+   },
+   "start_error_median_s_when_video_right": 7.0,
+   "n_video_right": 37,
+   "per_query": [
+    {
+     "query": "a crowd crossing a large intersection at dusk",
+     "video": "shibuya",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "buses and cars driving through an intersection while the crosswalk is still empty",
+     "video": "shibuya",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "a blue and white bus parked by a snowy kerb",
+     "video": "bridge",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a big pile of snow by the roadside",
+     "video": "bridge",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a rubbish bin fixed to a post in the snow",
+     "video": "bridge",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a sign that explains how to press the button to cross the road",
+     "video": "crossing",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a white pickup truck on a city street",
+     "video": "crossing",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "pedestrians walking over a crosswalk in the sun",
+     "video": "crossing",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a potter kneading a lump of clay that is not yet a pot",
+     "video": "pottery",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a clay pot that has taken shape, with a wide round mouth",
+     "video": "pottery",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "pouring egg mixed with vegetables into a pan",
+     "video": "eggcake",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a golden brown egg cake in a pan",
+     "video": "eggcake",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a pan of meatballs in red sauce",
+     "video": "eggcake",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a plate of green vegetables next to the stove",
+     "video": "eggcake",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a combine harvester working near a forest",
+     "video": "harvest",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a tractor pulling a trailer across a field under a cloudy sky",
+     "video": "harvest",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a field seen from above with a dirt road running diagonally",
+     "video": "harvest",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "workers in high-visibility jackets fitting chains to a wheel",
+     "video": "snow",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "inside the cab of a snow plough",
+     "video": "snow",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a snow blower throwing snow high into the air",
+     "video": "snow",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a yellow wheel wrapped in chains",
+     "video": "snow",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a rocket standing on the launch pad at night before lift-off",
+     "video": "artemis",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "bright flames as a rocket leaves the pad at night",
+     "video": "artemis",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a column of smoke left after the rocket has gone",
+     "video": "artemis",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a rocket lifting off under a cloudy sky",
+     "video": "antares",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "a launch pad covered in fire and smoke, close up",
+     "video": "antares",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "a rocket standing in thick fog",
+     "video": "antares",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "an astronaut in a spacesuit outside in space",
+     "video": "station",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a hurricane seen from space",
+     "video": "station",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "an astronaut exercising inside a space station",
+     "video": "workout",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a mother whale and her calf swimming, seen from above",
+     "video": "whale",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a shell-shaped opera house beside a harbour full of boats",
+     "video": "quay",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "dogs playing and wrestling with each other",
+     "video": "dogs",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a stream with large rocks",
+     "video": "dogs",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a baby elephant lying on red soil",
+     "video": "elephant",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a passenger train with a purple stripe arriving at a platform",
+     "video": "train",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a yellow and black freight locomotive",
+     "video": "train",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a waterfall crashing down in white foam",
+     "video": "falls",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "a brown river running through a forest, seen from above",
+     "video": "falls",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "a harbour seen from above with the wakes of boats",
+     "video": "quay",
+     "video_at_1": true,
+     "moment_at_1": false
+    }
+   ]
+  },
+  "vi": {
+   "queries": 40,
+   "results": {
+    "video@1": [
+     0.75,
+     0.6,
+     0.875
+    ],
+    "video@5": [
+     0.9,
+     0.8,
+     0.975
+    ],
+    "R1@0.5": [
+     0.3,
+     0.175,
+     0.45
+    ],
+    "R5@0.5": [
+     0.45,
+     0.3,
+     0.6
+    ],
+    "start_inside@1": [
+     0.425,
+     0.275,
+     0.575
+    ]
+   },
+   "start_error_median_s_when_video_right": 7.0,
+   "n_video_right": 30,
+   "per_query": [
+    {
+     "query": "đám đông băng qua ngã tư lớn lúc chập tối",
+     "video": "shibuya",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "xe buýt và ô tô chạy qua ngã tư, vạch qua đường còn vắng người",
+     "video": "shibuya",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "xe buýt màu xanh trắng đỗ sát vỉa hè phủ tuyết",
+     "video": "bridge",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "đống tuyết lớn bên lề đường",
+     "video": "bridge",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "thùng rác gắn trên cột giữa trời tuyết",
+     "video": "bridge",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "biển hướng dẫn bấm nút để sang đường",
+     "video": "crossing",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "xe bán tải màu trắng trên đường phố",
+     "video": "crossing",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "người đi bộ băng qua vạch kẻ đường dưới trời nắng",
+     "video": "crossing",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "người thợ nhào cục đất sét, chưa thành hình nồi",
+     "video": "pottery",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "chiếc nồi đất đã thành hình, miệng tròn rộng",
+     "video": "pottery",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "đổ trứng trộn rau vào chảo",
+     "video": "eggcake",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "chiếc bánh trứng chín vàng trong chảo",
+     "video": "eggcake",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "chảo thịt viên sốt đỏ",
+     "video": "eggcake",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "đĩa rau xanh đặt cạnh bếp",
+     "video": "eggcake",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "máy gặt đang thu hoạch gần rừng cây",
+     "video": "harvest",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "máy kéo kéo rơ moóc chạy trên ruộng dưới trời nhiều mây",
+     "video": "harvest",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "cánh đồng nhìn từ trên cao với con đường đất chạy chéo",
+     "video": "harvest",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "công nhân mặc áo phản quang lắp xích vào bánh xe",
+     "video": "snow",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "bên trong buồng lái xe dọn tuyết",
+     "video": "snow",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "xe thổi tuyết phun tuyết lên cao",
+     "video": "snow",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "bánh xe màu vàng quấn xích",
+     "video": "snow",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "tên lửa đứng trên bệ phóng trong đêm trước khi cất cánh",
+     "video": "artemis",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "lửa sáng rực khi tên lửa rời bệ lúc ban đêm",
+     "video": "artemis",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "cột khói còn lại sau khi tên lửa đã bay đi",
+     "video": "artemis",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "tên lửa phóng lên dưới bầu trời nhiều mây",
+     "video": "antares",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "bệ phóng chìm trong lửa và khói nhìn cận cảnh",
+     "video": "antares",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "tên lửa đứng trong sương mù mờ đục",
+     "video": "antares",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "phi hành gia mặc bộ đồ du hành ngoài không gian",
+     "video": "station",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "xoáy bão nhìn từ vũ trụ",
+     "video": "station",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "phi hành gia tập thể dục trong trạm vũ trụ",
+     "video": "workout",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "cá voi mẹ và con bơi, nhìn từ trên cao",
+     "video": "whale",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "nhà hát con sò bên bến cảng có nhiều thuyền",
+     "video": "quay",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "mấy con chó đùa giỡn vờn nhau",
+     "video": "dogs",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "con suối với những tảng đá lớn",
+     "video": "dogs",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "voi con nằm nghỉ trên đất đỏ",
+     "video": "elephant",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "tàu khách sọc tím tiến vào sân ga",
+     "video": "train",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "đầu máy tàu hàng màu vàng và đen",
+     "video": "train",
+     "video_at_1": false,
+     "moment_at_1": false
+    },
+    {
+     "query": "thác nước đổ trắng xóa",
+     "video": "falls",
+     "video_at_1": true,
+     "moment_at_1": false
+    },
+    {
+     "query": "dòng sông nước nâu chảy giữa rừng nhìn từ trên cao",
+     "video": "falls",
+     "video_at_1": true,
+     "moment_at_1": true
+    },
+    {
+     "query": "bến cảng nhìn từ trên cao với các vệt sóng sau tàu thuyền",
+     "video": "quay",
+     "video_at_1": false,
+     "moment_at_1": false
+    }
+   ]
+  },
+  "random_scores": {
+   "video@1": 0.061,
+   "video@5": 0.271,
+   "R1@0.5": 0.002,
+   "R5@0.5": 0.01,
+   "start_inside@1": 0.015
+  }
+ },
+ "per_scene": {
+  "en": {
+   "a crowd crossing a large intersection at dusk": [
+    "sure",
+    "shibuya",
+    0.159
+   ],
+   "buses and cars driving through an intersection while the crosswalk is still empty": [
+    "sure",
+    "crossing",
+    0.152
+   ],
+   "a blue and white bus parked by a snowy kerb": [
+    "sure",
+    "bridge",
+    0.182
+   ],
+   "a big pile of snow by the roadside": [
+    "sure",
+    "bridge",
+    0.156
+   ],
+   "a rubbish bin fixed to a post in the snow": [
+    "sure",
+    "bridge",
+    0.131
+   ],
+   "a sign that explains how to press the button to cross the road": [
+    "sure",
+    "crossing",
+    0.206
+   ],
+   "a white pickup truck on a city street": [
+    "maybe",
+    "crossing",
+    0.109
+   ],
+   "pedestrians walking over a crosswalk in the sun": [
+    "sure",
+    "crossing",
+    0.134
+   ],
+   "a potter kneading a lump of clay that is not yet a pot": [
+    "sure",
+    "pottery",
+    0.16
+   ],
+   "a clay pot that has taken shape, with a wide round mouth": [
+    "sure",
+    "pottery",
+    0.136
+   ],
+   "pouring egg mixed with vegetables into a pan": [
+    "sure",
+    "eggcake",
+    0.151
+   ],
+   "a golden brown egg cake in a pan": [
+    "no",
+    "eggcake",
+    0.078
+   ],
+   "a pan of meatballs in red sauce": [
+    "no",
+    "eggcake",
+    0.069
+   ],
+   "a plate of green vegetables next to the stove": [
+    "no",
+    "eggcake",
+    0.089
+   ],
+   "a combine harvester working near a forest": [
+    "sure",
+    "harvest",
+    0.174
+   ],
+   "a tractor pulling a trailer across a field under a cloudy sky": [
+    "sure",
+    "harvest",
+    0.165
+   ],
+   "a field seen from above with a dirt road running diagonally": [
+    "sure",
+    "harvest",
+    0.136
+   ],
+   "workers in high-visibility jackets fitting chains to a wheel": [
+    "sure",
+    "snow",
+    0.176
+   ],
+   "inside the cab of a snow plough": [
+    "sure",
+    "snow",
+    0.167
+   ],
+   "a snow blower throwing snow high into the air": [
+    "sure",
+    "snow",
+    0.175
+   ],
+   "a yellow wheel wrapped in chains": [
+    "sure",
+    "snow",
+    0.146
+   ],
+   "a rocket standing on the launch pad at night before lift-off": [
+    "sure",
+    "artemis",
+    0.163
+   ],
+   "bright flames as a rocket leaves the pad at night": [
+    "sure",
+    "artemis",
+    0.154
+   ],
+   "a column of smoke left after the rocket has gone": [
+    "sure",
+    "artemis",
+    0.149
+   ],
+   "a rocket lifting off under a cloudy sky": [
+    "sure",
+    "artemis",
+    0.143
+   ],
+   "a launch pad covered in fire and smoke, close up": [
+    "sure",
+    "artemis",
+    0.136
+   ],
+   "a rocket standing in thick fog": [
+    "sure",
+    "antares",
+    0.145
+   ],
+   "an astronaut in a spacesuit outside in space": [
+    "sure",
+    "station",
+    0.137
+   ],
+   "a hurricane seen from space": [
+    "sure",
+    "station",
+    0.142
+   ],
+   "an astronaut exercising inside a space station": [
+    "sure",
+    "workout",
+    0.173
+   ],
+   "a mother whale and her calf swimming, seen from above": [
+    "sure",
+    "whale",
+    0.151
+   ],
+   "a shell-shaped opera house beside a harbour full of boats": [
+    "sure",
+    "quay",
+    0.125
+   ],
+   "dogs playing and wrestling with each other": [
+    "sure",
+    "dogs",
+    0.141
+   ],
+   "a stream with large rocks": [
+    "sure",
+    "dogs",
+    0.132
+   ],
+   "a baby elephant lying on red soil": [
+    "sure",
+    "elephant",
+    0.194
+   ],
+   "a passenger train with a purple stripe arriving at a platform": [
+    "sure",
+    "train",
+    0.185
+   ],
+   "a yellow and black freight locomotive": [
+    "sure",
+    "train",
+    0.137
+   ],
+   "a waterfall crashing down in white foam": [
+    "sure",
+    "falls",
+    0.151
+   ],
+   "a brown river running through a forest, seen from above": [
+    "sure",
+    "falls",
+    0.151
+   ],
+   "a harbour seen from above with the wakes of boats": [
+    "sure",
+    "quay",
+    0.129
+   ],
+   "a wedding couple cutting a cake": [
+    "no",
+    "pottery",
+    0.049
+   ],
+   "a football match in a stadium": [
+    "no",
+    "artemis",
+    0.057
+   ],
+   "a man playing the guitar": [
+    "no",
+    "pottery",
+    0.088
+   ],
+   "children blowing out birthday candles": [
+    "no",
+    "eggcake",
+    0.054
+   ],
+   "a cat sleeping on a sofa": [
+    "no",
+    "workout",
+    0.043
+   ],
+   "a surfer riding a big wave": [
+    "no",
+    "whale",
+    0.1
+   ],
+   "skiers going down a mountain": [
+    "no",
+    "snow",
+    0.098
+   ],
+   "a hot air balloon over a desert": [
+    "no",
+    "artemis",
+    0.057
+   ],
+   "a chess game between two people": [
+    "no",
+    "dogs",
+    0.07
+   ],
+   "a doctor examining a patient": [
+    "no",
+    "workout",
+    0.06
+   ],
+   "a teacher writing on a blackboard": [
+    "no",
+    "workout",
+    0.074
+   ],
+   "a barber cutting a man's hair": [
+    "no",
+    "pottery",
+    0.083
+   ],
+   "horses galloping on a beach": [
+    "no",
+    "whale",
+    0.066
+   ],
+   "a boxing match in a ring": [
+    "no",
+    "workout",
+    0.064
+   ],
+   "a ballet dancer on stage": [
+    "no",
+    "artemis",
+    0.068
+   ],
+   "people playing basketball": [
+    "no",
+    "dogs",
+    0.095
+   ],
+   "an orchestra playing in a concert hall": [
+    "no",
+    "artemis",
+    0.054
+   ],
+   "a baby taking its first steps": [
+    "no",
+    "pottery",
+    0.083
+   ],
+   "a camel walking in the desert": [
+    "no",
+    "workout",
+    0.042
+   ],
+   "penguins standing on ice": [
+    "no",
+    "whale",
+    0.075
+   ],
+   "a tiger walking through tall grass": [
+    "no",
+    "dogs",
+    0.079
+   ],
+   "a coral reef with colourful fish": [
+    "no",
+    "whale",
+    0.047
+   ],
+   "a campfire at night": [
+    "no",
+    "artemis",
+    0.098
+   ],
+   "fireworks over a city": [
+    "no",
+    "artemis",
+    0.084
+   ],
+   "a helicopter landing on a roof": [
+    "no",
+    "quay",
+    0.101
+   ],
+   "a car race on a track": [
+    "no",
+    "harvest",
+    0.095
+   ],
+   "a bride walking down the aisle": [
+    "no",
+    "crossing",
+    0.085
+   ],
+   "a woman putting on lipstick": [
+    "no",
+    "pottery",
+    0.069
+   ],
+   "a man shaving in front of a mirror": [
+    "no",
+    "pottery",
+    0.091
+   ],
+   "people dancing in a nightclub": [
+    "no",
+    "artemis",
+    0.061
+   ],
+   "a robot arm welding a car": [
+    "maybe",
+    "workout",
+    0.11
+   ],
+   "a person typing on a laptop in an office": [
+    "no",
+    "station",
+    0.057
+   ],
+   "a supermarket checkout": [
+    "no",
+    "eggcake",
+    0.072
+   ],
+   "a swimming race in a pool": [
+    "no",
+    "whale",
+    0.085
+   ],
+   "a parrot talking in a cage": [
+    "no",
+    "snow",
+    0.081
+   ],
+   "a volcano erupting with lava": [
+    "maybe",
+    "whale",
+    0.11
+   ],
+   "a judge in a courtroom": [
+    "no",
+    "snow",
+    0.058
+   ],
+   "a tennis player serving": [
+    "no",
+    "workout",
+    0.066
+   ],
+   "a glass of wine being poured": [
+    "no",
+    "artemis",
+    0.064
+   ],
+   "a butterfly on a flower": [
+    "no",
+    "workout",
+    0.045
+   ],
+   "bees on a honeycomb": [
+    "no",
+    "station",
+    0.057
+   ],
+   "a skateboarder doing a trick": [
+    "no",
+    "crossing",
+    0.074
+   ],
+   "a painter in front of an easel": [
+    "no",
+    "pottery",
+    0.088
+   ],
+   "a tattoo being drawn on an arm": [
+    "no",
+    "pottery",
+    0.06
+   ],
+   "a jellyfish in dark water": [
+    "maybe",
+    "whale",
+    0.109
+   ],
+   "a bicycle race through a village": [
+    "no",
+    "crossing",
+    0.071
+   ],
+   "a library full of books": [
+    "no",
+    "workout",
+    0.044
+   ],
+   "a golfer hitting a ball": [
+    "no",
+    "dogs",
+    0.064
+   ],
+   "a snake on a branch": [
+    "no",
+    "whale",
+    0.057
+   ],
+   "a lighthouse in a storm": [
+    "no",
+    "artemis",
+    0.104
+   ],
+   "elephant": [
+    "maybe",
+    "elephant",
+    0.118
+   ],
+   "waterfall": [
+    "maybe",
+    "falls",
+    0.117
+   ],
+   "whales": [
+    "sure",
+    "whale",
+    0.129
+   ],
+   "rocket launch": [
+    "sure",
+    "artemis",
+    0.14
+   ],
+   "making pottery": [
+    "sure",
+    "pottery",
+    0.159
+   ],
+   "train": [
+    "sure",
+    "train",
+    0.127
+   ],
+   "dogs playing": [
+    "sure",
+    "dogs",
+    0.129
+   ],
+   "snow plough": [
+    "maybe",
+    "bridge",
+    0.113
+   ],
+   "tractor": [
+    "maybe",
+    "harvest",
+    0.114
+   ],
+   "harvesting a field": [
+    "sure",
+    "harvest",
+    0.152
+   ],
+   "astronaut": [
+    "maybe",
+    "station",
+    0.106
+   ],
+   "opera house": [
+    "maybe",
+    "quay",
+    0.118
+   ],
+   "ferries in a harbour": [
+    "no",
+    "whale",
+    0.095
+   ],
+   "hurricane": [
+    "sure",
+    "station",
+    0.127
+   ],
+   "meatballs": [
+    "no",
+    "eggcake",
+    0.081
+   ],
+   "street food": [
+    "sure",
+    "eggcake",
+    0.135
+   ],
+   "cooking in a pan": [
+    "sure",
+    "eggcake",
+    0.12
+   ],
+   "people crossing the street": [
+    "sure",
+    "crossing",
+    0.149
+   ],
+   "city bus": [
+    "maybe",
+    "bridge",
+    0.118
+   ],
+   "pickup truck": [
+    "no",
+    "snow",
+    0.091
+   ],
+   "snow on the ground": [
+    "maybe",
+    "snow",
+    0.112
+   ],
+   "river in a forest": [
+    "maybe",
+    "falls",
+    0.11
+   ],
+   "inside a space station": [
+    "sure",
+    "workout",
+    0.141
+   ],
+   "train station platform": [
+    "sure",
+    "train",
+    0.122
+   ],
+   "rocket on the launch pad": [
+    "sure",
+    "antares",
+    0.14
+   ],
+   "man exercising": [
+    "no",
+    "workout",
+    0.104
+   ],
+   "hands covered in clay": [
+    "sure",
+    "pottery",
+    0.143
+   ],
+   "busy city crossing at night": [
+    "sure",
+    "shibuya",
+    0.138
+   ],
+   "wheel with snow chains": [
+    "sure",
+    "snow",
+    0.13
+   ],
+   "whale from above": [
+    "sure",
+    "whale",
+    0.151
+   ],
+   "a tiger hunting its prey": [
+    "no",
+    "dogs",
+    0.101
+   ],
+   "lion": [
+    "no",
+    "dogs",
+    0.077
+   ],
+   "monkey": [
+    "no",
+    "pottery",
+    0.068
+   ],
+   "giraffe": [
+    "no",
+    "artemis",
+    0.059
+   ],
+   "bear catching a fish": [
+    "maybe",
+    "dogs",
+    0.115
+   ],
+   "shark": [
+    "maybe",
+    "whale",
+    0.115
+   ],
+   "spider": [
+    "no",
+    "whale",
+    0.075
+   ],
+   "castle": [
+    "no",
+    "artemis",
+    0.079
+   ],
+   "piano": [
+    "no",
+    "falls",
+    0.067
+   ],
+   "violin": [
+    "no",
+    "artemis",
+    0.073
+   ],
+   "drum kit": [
+    "no",
+    "pottery",
+    0.073
+   ],
+   "pizza": [
+    "no",
+    "eggcake",
+    0.103
+   ],
+   "ice cream": [
+    "no",
+    "eggcake",
+    0.082
+   ],
+   "windmill": [
+    "no",
+    "artemis",
+    0.078
+   ],
+   "ice skating": [
+    "no",
+    "bridge",
+    0.095
+   ],
+   "rock climber": [
+    "no",
+    "whale",
+    0.093
+   ],
+   "dentist": [
+    "no",
+    "pottery",
+    0.067
+   ],
+   "hospital bed": [
+    "no",
+    "snow",
+    0.073
+   ],
+   "fashion show": [
+    "no",
+    "shibuya",
+    0.072
+   ],
+   "magician on stage": [
+    "no",
+    "artemis",
+    0.071
+   ],
+   "inside a church": [
+    "no",
+    "snow",
+    0.071
+   ],
+   "pyramids": [
+    "no",
+    "whale",
+    0.072
+   ],
+   "cactus": [
+    "no",
+    "crossing",
+    0.071
+   ],
+   "cow": [
+    "no",
+    "pottery",
+    0.072
+   ],
+   "chicken": [
+    "no",
+    "eggcake",
+    0.084
+   ],
+   "peacock": [
+    "no",
+    "dogs",
+    0.069
+   ],
+   "motorcycle race": [
+    "no",
+    "crossing",
+    0.075
+   ],
+   "car crash": [
+    "maybe",
+    "crossing",
+    0.117
+   ],
+   "submarine": [
+    "no",
+    "whale",
+    0.099
+   ],
+   "archery": [
+    "no",
+    "falls",
+    0.083
+   ],
+   "sword fight": [
+    "no",
+    "dogs",
+    0.081
+   ],
+   "roller coaster": [
+    "no",
+    "whale",
+    0.089
+   ],
+   "karate": [
+    "no",
+    "pottery",
+    0.085
+   ],
+   "yoga class": [
+    "no",
+    "workout",
+    0.05
+   ],
+   "washing dishes": [
+    "maybe",
+    "eggcake",
+    0.118
+   ],
+   "sewing machine": [
+    "no",
+    "snow",
+    0.079
+   ],
+   "reading a newspaper": [
+    "no",
+    "pottery",
+    0.071
+   ],
+   "fishing boat with nets": [
+    "no",
+    "station",
+    0.066
+   ],
+   "parachute": [
+    "no",
+    "whale",
+    0.088
+   ],
+   "snowman": [
+    "no",
+    "snow",
+    0.092
+   ],
+   "a bowl being shaped from clay": [
+    "sure",
+    "pottery",
+    0.165
+   ],
+   "baby elephant": [
+    "sure",
+    "elephant",
+    0.145
+   ],
+   "elephant sleeping": [
+    "sure",
+    "elephant",
+    0.151
+   ],
+   "locomotive": [
+    "maybe",
+    "train",
+    0.108
+   ],
+   "passenger train arriving": [
+    "sure",
+    "train",
+    0.144
+   ],
+   "railway tracks": [
+    "no",
+    "train",
+    0.091
+   ],
+   "humpback whale": [
+    "sure",
+    "whale",
+    0.124
+   ],
+   "whale calf": [
+    "sure",
+    "whale",
+    0.127
+   ],
+   "whitewater": [
+    "maybe",
+    "whale",
+    0.11
+   ],
+   "cliff with a waterfall": [
+    "sure",
+    "falls",
+    0.126
+   ],
+   "combine harvester": [
+    "sure",
+    "harvest",
+    0.127
+   ],
+   "farmland from the air": [
+    "sure",
+    "harvest",
+    0.14
+   ],
+   "tractor with a trailer": [
+    "maybe",
+    "harvest",
+    0.113
+   ],
+   "dog running": [
+    "sure",
+    "dogs",
+    0.125
+   ],
+   "creek with stones": [
+    "sure",
+    "dogs",
+    0.138
+   ],
+   "snow blower": [
+    "sure",
+    "snow",
+    0.148
+   ],
+   "driver's cab of a truck": [
+    "sure",
+    "snow",
+    0.136
+   ],
+   "snowy street": [
+    "sure",
+    "bridge",
+    0.138
+   ],
+   "bus in winter": [
+    "sure",
+    "bridge",
+    0.157
+   ],
+   "trash can": [
+    "no",
+    "eggcake",
+    0.091
+   ],
+   "crosswalk": [
+    "sure",
+    "crossing",
+    0.144
+   ],
+   "crossing signal instructions": [
+    "sure",
+    "crossing",
+    0.178
+   ],
+   "crowd of people": [
+    "maybe",
+    "shibuya",
+    0.115
+   ],
+   "night launch": [
+    "sure",
+    "artemis",
+    0.138
+   ],
+   "flames and smoke": [
+    "maybe",
+    "artemis",
+    0.114
+   ],
+   "rocket in the fog": [
+    "sure",
+    "antares",
+    0.141
+   ],
+   "spacewalk": [
+    "maybe",
+    "workout",
+    0.113
+   ],
+   "exercising in zero gravity": [
+    "sure",
+    "workout",
+    0.146
+   ],
+   "sydney opera house": [
+    "no",
+    "quay",
+    0.084
+   ],
+   "harbour from above": [
+    "maybe",
+    "quay",
+    0.117
+   ],
+   "frying food at a street stall": [
+    "sure",
+    "eggcake",
+    0.169
+   ],
+   "eggs in a pan": [
+    "maybe",
+    "eggcake",
+    0.107
+   ],
+   "panda": [
+    "no",
+    "dogs",
+    0.065
+   ],
+   "kangaroo": [
+    "no",
+    "whale",
+    0.092
+   ],
+   "wolf howling": [
+    "no",
+    "dogs",
+    0.096
+   ],
+   "owl": [
+    "no",
+    "dogs",
+    0.07
+   ],
+   "crocodile": [
+    "no",
+    "crossing",
+    0.086
+   ],
+   "sea turtle": [
+    "no",
+    "whale",
+    0.091
+   ],
+   "zebra": [
+    "no",
+    "whale",
+    0.074
+   ],
+   "octopus": [
+    "no",
+    "whale",
+    0.073
+   ],
+   "ants": [
+    "no",
+    "crossing",
+    0.076
+   ],
+   "rabbit": [
+    "no",
+    "dogs",
+    0.085
+   ],
+   "goldfish in a bowl": [
+    "no",
+    "pottery",
+    0.08
+   ],
+   "harp": [
+    "no",
+    "whale",
+    0.083
+   ],
+   "saxophone": [
+    "no",
+    "workout",
+    0.065
+   ],
+   "escalator": [
+    "maybe",
+    "shibuya",
+    0.108
+   ],
+   "tank": [
+    "no",
+    "snow",
+    0.081
+   ],
+   "fighter jet": [
+    "no",
+    "antares",
+    0.084
+   ],
+   "rowing race": [
+    "no",
+    "quay",
+    0.085
+   ],
+   "fencing match": [
+    "no",
+    "dogs",
+    0.092
+   ],
+   "pole vault": [
+    "no",
+    "crossing",
+    0.081
+   ],
+   "baseball game": [
+    "no",
+    "dogs",
+    0.07
+   ],
+   "ice hockey": [
+    "no",
+    "bridge",
+    0.079
+   ],
+   "bowling alley": [
+    "no",
+    "pottery",
+    0.098
+   ],
+   "billiards": [
+    "no",
+    "crossing",
+    0.056
+   ],
+   "poker game": [
+    "no",
+    "workout",
+    0.058
+   ],
+   "sushi": [
+    "no",
+    "eggcake",
+    0.083
+   ],
+   "bakery oven": [
+    "no",
+    "pottery",
+    0.067
+   ],
+   "tea ceremony": [
+    "no",
+    "pottery",
+    0.09
+   ],
+   "manicure": [
+    "no",
+    "eggcake",
+    0.065
+   ],
+   "surgery": [
+    "no",
+    "pottery",
+    0.079
+   ],
+   "newborn baby": [
+    "no",
+    "elephant",
+    0.069
+   ],
+   "graduation ceremony": [
+    "no",
+    "shibuya",
+    0.054
+   ],
+   "carnival parade": [
+    "no",
+    "shibuya",
+    0.091
+   ],
+   "eiffel tower": [
+    "no",
+    "artemis",
+    0.096
+   ],
+   "igloo": [
+    "no",
+    "station",
+    0.096
+   ],
+   "tornado": [
+    "no",
+    "whale",
+    0.09
+   ],
+   "lightning": [
+    "no",
+    "whale",
+    0.1
+   ],
+   "rainbow": [
+    "no",
+    "falls",
+    0.101
+   ],
+   "sand dunes": [
+    "no",
+    "pottery",
+    0.075
+   ],
+   "rice terraces": [
+    "no",
+    "harvest",
+    0.059
+   ],
+   "cherry blossom": [
+    "no",
+    "artemis",
+    0.062
+   ],
+   "sunflowers": [
+    "no",
+    "whale",
+    0.06
+   ],
+   "bullfight": [
+    "no",
+    "dogs",
+    0.078
+   ]
+  },
+  "vi": {
+   "đám đông băng qua ngã tư lớn lúc chập tối": [
+    "sure",
+    "shibuya",
+    0.133
+   ],
+   "xe buýt và ô tô chạy qua ngã tư, vạch qua đường còn vắng người": [
+    "sure",
+    "shibuya",
+    0.128
+   ],
+   "xe buýt màu xanh trắng đỗ sát vỉa hè phủ tuyết": [
+    "sure",
+    "bridge",
+    0.19
+   ],
+   "đống tuyết lớn bên lề đường": [
+    "sure",
+    "bridge",
+    0.144
+   ],
+   "thùng rác gắn trên cột giữa trời tuyết": [
+    "sure",
+    "bridge",
+    0.142
+   ],
+   "biển hướng dẫn bấm nút để sang đường": [
+    "sure",
+    "crossing",
+    0.152
+   ],
+   "xe bán tải màu trắng trên đường phố": [
+    "maybe",
+    "shibuya",
+    0.118
+   ],
+   "người đi bộ băng qua vạch kẻ đường dưới trời nắng": [
+    "sure",
+    "crossing",
+    0.133
+   ],
+   "người thợ nhào cục đất sét, chưa thành hình nồi": [
+    "sure",
+    "eggcake",
+    0.133
+   ],
+   "chiếc nồi đất đã thành hình, miệng tròn rộng": [
+    "sure",
+    "pottery",
+    0.142
+   ],
+   "đổ trứng trộn rau vào chảo": [
+    "sure",
+    "eggcake",
+    0.166
+   ],
+   "chiếc bánh trứng chín vàng trong chảo": [
+    "sure",
+    "eggcake",
+    0.164
+   ],
+   "chảo thịt viên sốt đỏ": [
+    "maybe",
+    "eggcake",
+    0.105
+   ],
+   "đĩa rau xanh đặt cạnh bếp": [
+    "sure",
+    "eggcake",
+    0.126
+   ],
+   "máy gặt đang thu hoạch gần rừng cây": [
+    "sure",
+    "harvest",
+    0.129
+   ],
+   "máy kéo kéo rơ moóc chạy trên ruộng dưới trời nhiều mây": [
+    "sure",
+    "harvest",
+    0.149
+   ],
+   "cánh đồng nhìn từ trên cao với con đường đất chạy chéo": [
+    "maybe",
+    "harvest",
+    0.119
+   ],
+   "công nhân mặc áo phản quang lắp xích vào bánh xe": [
+    "sure",
+    "eggcake",
+    0.134
+   ],
+   "bên trong buồng lái xe dọn tuyết": [
+    "sure",
+    "snow",
+    0.142
+   ],
+   "xe thổi tuyết phun tuyết lên cao": [
+    "sure",
+    "snow",
+    0.156
+   ],
+   "bánh xe màu vàng quấn xích": [
+    "sure",
+    "eggcake",
+    0.128
+   ],
+   "tên lửa đứng trên bệ phóng trong đêm trước khi cất cánh": [
+    "sure",
+    "antares",
+    0.148
+   ],
+   "lửa sáng rực khi tên lửa rời bệ lúc ban đêm": [
+    "sure",
+    "artemis",
+    0.123
+   ],
+   "cột khói còn lại sau khi tên lửa đã bay đi": [
+    "sure",
+    "antares",
+    0.138
+   ],
+   "tên lửa phóng lên dưới bầu trời nhiều mây": [
+    "sure",
+    "antares",
+    0.139
+   ],
+   "bệ phóng chìm trong lửa và khói nhìn cận cảnh": [
+    "sure",
+    "antares",
+    0.143
+   ],
+   "tên lửa đứng trong sương mù mờ đục": [
+    "sure",
+    "antares",
+    0.137
+   ],
+   "phi hành gia mặc bộ đồ du hành ngoài không gian": [
+    "sure",
+    "station",
+    0.131
+   ],
+   "xoáy bão nhìn từ vũ trụ": [
+    "sure",
+    "station",
+    0.129
+   ],
+   "phi hành gia tập thể dục trong trạm vũ trụ": [
+    "sure",
+    "station",
+    0.134
+   ],
+   "cá voi mẹ và con bơi, nhìn từ trên cao": [
+    "sure",
+    "whale",
+    0.148
+   ],
+   "nhà hát con sò bên bến cảng có nhiều thuyền": [
+    "no",
+    "whale",
+    0.086
+   ],
+   "mấy con chó đùa giỡn vờn nhau": [
+    "no",
+    "dogs",
+    0.095
+   ],
+   "con suối với những tảng đá lớn": [
+    "sure",
+    "dogs",
+    0.12
+   ],
+   "voi con nằm nghỉ trên đất đỏ": [
+    "maybe",
+    "elephant",
+    0.115
+   ],
+   "tàu khách sọc tím tiến vào sân ga": [
+    "maybe",
+    "train",
+    0.119
+   ],
+   "đầu máy tàu hàng màu vàng và đen": [
+    "maybe",
+    "snow",
+    0.115
+   ],
+   "thác nước đổ trắng xóa": [
+    "sure",
+    "falls",
+    0.135
+   ],
+   "dòng sông nước nâu chảy giữa rừng nhìn từ trên cao": [
+    "sure",
+    "falls",
+    0.147
+   ],
+   "bến cảng nhìn từ trên cao với các vệt sóng sau tàu thuyền": [
+    "sure",
+    "whale",
+    0.126
+   ],
+   "đôi uyên ương cắt bánh cưới": [
+    "no",
+    "eggcake",
+    0.101
+   ],
+   "trận bóng đá trên sân vận động": [
+    "no",
+    "shibuya",
+    0.083
+   ],
+   "người đàn ông chơi đàn ghi ta": [
+    "no",
+    "pottery",
+    0.097
+   ],
+   "trẻ em thổi nến sinh nhật": [
+    "no",
+    "eggcake",
+    0.092
+   ],
+   "con mèo ngủ trên ghế sofa": [
+    "no",
+    "workout",
+    0.056
+   ],
+   "người lướt sóng trên con sóng lớn": [
+    "maybe",
+    "whale",
+    0.109
+   ],
+   "người trượt tuyết xuống núi": [
+    "sure",
+    "snow",
+    0.128
+   ],
+   "khinh khí cầu trên sa mạc": [
+    "no",
+    "eggcake",
+    0.092
+   ],
+   "hai người chơi cờ vua": [
+    "no",
+    "eggcake",
+    0.079
+   ],
+   "bác sĩ khám cho bệnh nhân": [
+    "no",
+    "pottery",
+    0.066
+   ],
+   "giáo viên viết lên bảng đen": [
+    "no",
+    "workout",
+    0.101
+   ],
+   "thợ cắt tóc cắt tóc cho một người đàn ông": [
+    "no",
+    "eggcake",
+    0.08
+   ],
+   "ngựa phi nước đại trên bãi biển": [
+    "no",
+    "whale",
+    0.093
+   ],
+   "trận đấu quyền anh trên võ đài": [
+    "no",
+    "antares",
+    0.091
+   ],
+   "vũ công ba lê trên sân khấu": [
+    "no",
+    "eggcake",
+    0.087
+   ],
+   "người chơi bóng rổ": [
+    "no",
+    "eggcake",
+    0.104
+   ],
+   "dàn nhạc giao hưởng biểu diễn trong nhà hát": [
+    "no",
+    "shibuya",
+    0.075
+   ],
+   "em bé chập chững bước đi đầu tiên": [
+    "no",
+    "eggcake",
+    0.097
+   ],
+   "lạc đà đi trong sa mạc": [
+    "no",
+    "eggcake",
+    0.099
+   ],
+   "chim cánh cụt đứng trên băng": [
+    "no",
+    "snow",
+    0.091
+   ],
+   "con hổ đi trong cỏ cao": [
+    "no",
+    "dogs",
+    0.09
+   ],
+   "rạn san hô với cá nhiều màu": [
+    "maybe",
+    "eggcake",
+    0.105
+   ],
+   "lửa trại ban đêm": [
+    "no",
+    "artemis",
+    0.103
+   ],
+   "pháo hoa trên thành phố": [
+    "no",
+    "eggcake",
+    0.102
+   ],
+   "trực thăng đáp xuống mái nhà": [
+    "no",
+    "antares",
+    0.101
+   ],
+   "cuộc đua xe ô tô trên đường đua": [
+    "no",
+    "shibuya",
+    0.095
+   ],
+   "cô dâu bước vào lễ đường": [
+    "no",
+    "eggcake",
+    0.103
+   ],
+   "người phụ nữ tô son môi": [
+    "no",
+    "eggcake",
+    0.09
+   ],
+   "người đàn ông cạo râu trước gương": [
+    "no",
+    "eggcake",
+    0.098
+   ],
+   "mọi người nhảy múa trong hộp đêm": [
+    "maybe",
+    "shibuya",
+    0.116
+   ],
+   "cánh tay robot hàn ô tô": [
+    "no",
+    "workout",
+    0.101
+   ],
+   "người gõ máy tính xách tay trong văn phòng": [
+    "no",
+    "eggcake",
+    0.084
+   ],
+   "quầy thanh toán siêu thị": [
+    "maybe",
+    "eggcake",
+    0.112
+   ],
+   "cuộc thi bơi trong hồ": [
+    "no",
+    "dogs",
+    0.096
+   ],
+   "con vẹt nói trong lồng": [
+    "no",
+    "eggcake",
+    0.085
+   ],
+   "núi lửa phun dung nham": [
+    "no",
+    "whale",
+    0.102
+   ],
+   "thẩm phán trong phòng xử án": [
+    "no",
+    "snow",
+    0.1
+   ],
+   "vận động viên quần vợt giao bóng": [
+    "maybe",
+    "eggcake",
+    0.107
+   ],
+   "rót một ly rượu vang": [
+    "no",
+    "artemis",
+    0.069
+   ],
+   "con bướm đậu trên hoa": [
+    "no",
+    "eggcake",
+    0.093
+   ],
+   "ong trên tổ ong": [
+    "maybe",
+    "eggcake",
+    0.108
+   ],
+   "người trượt ván làm động tác khó": [
+    "maybe",
+    "eggcake",
+    0.107
+   ],
+   "họa sĩ trước giá vẽ": [
+    "no",
+    "eggcake",
+    0.095
+   ],
+   "xăm hình lên cánh tay": [
+    "no",
+    "workout",
+    0.062
+   ],
+   "con sứa trong nước tối": [
+    "maybe",
+    "whale",
+    0.111
+   ],
+   "cuộc đua xe đạp qua làng": [
+    "no",
+    "eggcake",
+    0.084
+   ],
+   "thư viện đầy sách": [
+    "no",
+    "eggcake",
+    0.082
+   ],
+   "người chơi gôn đánh bóng": [
+    "sure",
+    "eggcake",
+    0.131
+   ],
+   "con rắn trên cành cây": [
+    "no",
+    "eggcake",
+    0.086
+   ],
+   "ngọn hải đăng trong bão": [
+    "no",
+    "eggcake",
+    0.097
+   ],
+   "con voi": [
+    "no",
+    "crossing",
+    0.08
+   ],
+   "thác nước": [
+    "sure",
+    "falls",
+    0.125
+   ],
+   "cá voi": [
+    "maybe",
+    "whale",
+    0.119
+   ],
+   "phóng tên lửa": [
+    "sure",
+    "antares",
+    0.13
+   ],
+   "làm đồ gốm": [
+    "sure",
+    "pottery",
+    0.138
+   ],
+   "tàu hỏa": [
+    "maybe",
+    "train",
+    0.11
+   ],
+   "chó chơi đùa": [
+    "no",
+    "eggcake",
+    0.104
+   ],
+   "xe cào tuyết": [
+    "sure",
+    "snow",
+    0.125
+   ],
+   "máy kéo": [
+    "maybe",
+    "harvest",
+    0.113
+   ],
+   "thu hoạch trên cánh đồng": [
+    "sure",
+    "harvest",
+    0.124
+   ],
+   "phi hành gia": [
+    "no",
+    "eggcake",
+    0.087
+   ],
+   "nhà hát opera": [
+    "no",
+    "quay",
+    0.081
+   ],
+   "phà trong bến cảng": [
+    "no",
+    "eggcake",
+    0.101
+   ],
+   "bão nhìn từ vũ trụ": [
+    "sure",
+    "antares",
+    0.121
+   ],
+   "thịt viên": [
+    "maybe",
+    "eggcake",
+    0.108
+   ],
+   "món ăn đường phố": [
+    "sure",
+    "eggcake",
+    0.134
+   ],
+   "nấu ăn bằng chảo": [
+    "sure",
+    "eggcake",
+    0.142
+   ],
+   "người đi bộ qua đường": [
+    "sure",
+    "crossing",
+    0.12
+   ],
+   "xe buýt": [
+    "maybe",
+    "bridge",
+    0.117
+   ],
+   "xe bán tải": [
+    "no",
+    "eggcake",
+    0.091
+   ],
+   "tuyết trên mặt đất": [
+    "sure",
+    "bridge",
+    0.134
+   ],
+   "dòng sông trong rừng": [
+    "maybe",
+    "falls",
+    0.107
+   ],
+   "bên trong trạm vũ trụ": [
+    "maybe",
+    "workout",
+    0.109
+   ],
+   "sân ga tàu": [
+    "no",
+    "eggcake",
+    0.1
+   ],
+   "tên lửa trên bệ phóng": [
+    "sure",
+    "antares",
+    0.135
+   ],
+   "người đàn ông tập thể dục": [
+    "no",
+    "pottery",
+    0.097
+   ],
+   "bàn tay dính đất sét": [
+    "maybe",
+    "eggcake",
+    0.112
+   ],
+   "ngã tư đông đúc ban đêm": [
+    "sure",
+    "shibuya",
+    0.121
+   ],
+   "bánh xe quấn xích": [
+    "sure",
+    "eggcake",
+    0.128
+   ],
+   "cá voi nhìn từ trên cao": [
+    "sure",
+    "whale",
+    0.14
+   ],
+   "cảnh hổ săn mồi": [
+    "no",
+    "antares",
+    0.093
+   ],
+   "sư tử": [
+    "no",
+    "pottery",
+    0.081
+   ],
+   "con khỉ": [
+    "no",
+    "eggcake",
+    0.081
+   ],
+   "hươu cao cổ": [
+    "no",
+    "eggcake",
+    0.097
+   ],
+   "gấu bắt cá": [
+    "maybe",
+    "dogs",
+    0.116
+   ],
+   "cá mập": [
+    "no",
+    "whale",
+    0.089
+   ],
+   "con nhện": [
+    "no",
+    "whale",
+    0.076
+   ],
+   "lâu đài": [
+    "no",
+    "whale",
+    0.083
+   ],
+   "đàn piano": [
+    "no",
+    "falls",
+    0.076
+   ],
+   "đàn vĩ cầm": [
+    "no",
+    "eggcake",
+    0.091
+   ],
+   "dàn trống": [
+    "no",
+    "crossing",
+    0.083
+   ],
+   "bánh pizza": [
+    "maybe",
+    "eggcake",
+    0.119
+   ],
+   "kem": [
+    "no",
+    "antares",
+    0.076
+   ],
+   "cối xay gió": [
+    "maybe",
+    "eggcake",
+    0.105
+   ],
+   "trượt băng": [
+    "maybe",
+    "bridge",
+    0.105
+   ],
+   "người leo núi đá": [
+    "no",
+    "falls",
+    0.089
+   ],
+   "nha sĩ": [
+    "no",
+    "eggcake",
+    0.092
+   ],
+   "giường bệnh viện": [
+    "no",
+    "snow",
+    0.072
+   ],
+   "buổi trình diễn thời trang": [
+    "no",
+    "shibuya",
+    0.088
+   ],
+   "ảo thuật gia trên sân khấu": [
+    "no",
+    "eggcake",
+    0.093
+   ],
+   "bên trong nhà thờ": [
+    "no",
+    "artemis",
+    0.075
+   ],
+   "kim tự tháp": [
+    "no",
+    "eggcake",
+    0.088
+   ],
+   "cây xương rồng": [
+    "no",
+    "eggcake",
+    0.071
+   ],
+   "con bò": [
+    "no",
+    "eggcake",
+    0.073
+   ],
+   "con gà": [
+    "no",
+    "eggcake",
+    0.088
+   ],
+   "con công": [
+    "no",
+    "crossing",
+    0.078
+   ],
+   "cuộc đua mô tô": [
+    "no",
+    "eggcake",
+    0.084
+   ],
+   "tai nạn ô tô": [
+    "maybe",
+    "shibuya",
+    0.104
+   ],
+   "tàu ngầm": [
+    "no",
+    "whale",
+    0.079
+   ],
+   "bắn cung": [
+    "no",
+    "whale",
+    0.08
+   ],
+   "đấu kiếm": [
+    "no",
+    "pottery",
+    0.085
+   ],
+   "tàu lượn siêu tốc": [
+    "no",
+    "antares",
+    0.097
+   ],
+   "võ karate": [
+    "no",
+    "pottery",
+    0.071
+   ],
+   "lớp học yoga": [
+    "no",
+    "workout",
+    0.055
+   ],
+   "rửa bát": [
+    "sure",
+    "eggcake",
+    0.124
+   ],
+   "máy may": [
+    "no",
+    "eggcake",
+    0.084
+   ],
+   "đọc báo": [
+    "no",
+    "pottery",
+    0.084
+   ],
+   "thuyền đánh cá kéo lưới": [
+    "no",
+    "eggcake",
+    0.097
+   ],
+   "nhảy dù": [
+    "no",
+    "antares",
+    0.091
+   ],
+   "người tuyết": [
+    "maybe",
+    "snow",
+    0.105
+   ],
+   "nặn một cái bát bằng đất sét": [
+    "sure",
+    "pottery",
+    0.156
+   ],
+   "voi con": [
+    "no",
+    "crossing",
+    0.084
+   ],
+   "voi đang ngủ": [
+    "no",
+    "elephant",
+    0.088
+   ],
+   "đầu máy xe lửa": [
+    "no",
+    "snow",
+    0.098
+   ],
+   "tàu khách vào ga": [
+    "maybe",
+    "train",
+    0.105
+   ],
+   "đường ray": [
+    "no",
+    "crossing",
+    0.093
+   ],
+   "cá voi lưng gù": [
+    "sure",
+    "whale",
+    0.122
+   ],
+   "cá voi con": [
+    "maybe",
+    "whale",
+    0.116
+   ],
+   "nước chảy xiết trắng xóa": [
+    "maybe",
+    "falls",
+    0.115
+   ],
+   "vách đá có thác nước": [
+    "sure",
+    "falls",
+    0.138
+   ],
+   "máy gặt đập liên hợp": [
+    "sure",
+    "harvest",
+    0.119
+   ],
+   "đồng ruộng nhìn từ trên cao": [
+    "no",
+    "falls",
+    0.095
+   ],
+   "máy kéo kéo rơ moóc": [
+    "maybe",
+    "harvest",
+    0.116
+   ],
+   "chó đang chạy": [
+    "maybe",
+    "dogs",
+    0.11
+   ],
+   "con suối nhiều đá": [
+    "sure",
+    "eggcake",
+    0.12
+   ],
+   "máy thổi tuyết": [
+    "sure",
+    "snow",
+    0.137
+   ],
+   "buồng lái xe tải": [
+    "sure",
+    "snow",
+    0.121
+   ],
+   "con phố phủ tuyết": [
+    "sure",
+    "bridge",
+    0.132
+   ],
+   "xe buýt mùa đông": [
+    "sure",
+    "bridge",
+    0.151
+   ],
+   "thùng rác": [
+    "maybe",
+    "eggcake",
+    0.114
+   ],
+   "vạch qua đường": [
+    "maybe",
+    "eggcake",
+    0.109
+   ],
+   "biển hướng dẫn qua đường": [
+    "maybe",
+    "whale",
+    0.105
+   ],
+   "đám đông": [
+    "maybe",
+    "shibuya",
+    0.113
+   ],
+   "phóng tên lửa ban đêm": [
+    "sure",
+    "antares",
+    0.127
+   ],
+   "lửa và khói": [
+    "maybe",
+    "eggcake",
+    0.113
+   ],
+   "tên lửa trong sương mù": [
+    "sure",
+    "antares",
+    0.121
+   ],
+   "đi bộ ngoài không gian": [
+    "maybe",
+    "crossing",
+    0.108
+   ],
+   "tập thể dục không trọng lực": [
+    "no",
+    "workout",
+    0.088
+   ],
+   "nhà hát con sò": [
+    "no",
+    "eggcake",
+    0.084
+   ],
+   "bến cảng nhìn từ trên cao": [
+    "no",
+    "falls",
+    0.098
+   ],
+   "chiên đồ ăn ở quán vỉa hè": [
+    "sure",
+    "eggcake",
+    0.161
+   ],
+   "trứng trong chảo": [
+    "sure",
+    "eggcake",
+    0.146
+   ],
+   "gấu trúc": [
+    "no",
+    "dogs",
+    0.074
+   ],
+   "chuột túi": [
+    "no",
+    "eggcake",
+    0.1
+   ],
+   "sói hú": [
+    "no",
+    "whale",
+    0.092
+   ],
+   "con cú": [
+    "no",
+    "whale",
+    0.078
+   ],
+   "cá sấu": [
+    "no",
+    "eggcake",
+    0.091
+   ],
+   "rùa biển": [
+    "no",
+    "whale",
+    0.102
+   ],
+   "ngựa vằn": [
+    "no",
+    "eggcake",
+    0.093
+   ],
+   "bạch tuộc": [
+    "no",
+    "eggcake",
+    0.093
+   ],
+   "đàn kiến": [
+    "no",
+    "eggcake",
+    0.094
+   ],
+   "con thỏ": [
+    "no",
+    "eggcake",
+    0.084
+   ],
+   "cá vàng trong bể": [
+    "maybe",
+    "eggcake",
+    0.111
+   ],
+   "đàn hạc": [
+    "no",
+    "eggcake",
+    0.081
+   ],
+   "kèn saxophone": [
+    "no",
+    "pottery",
+    0.074
+   ],
+   "thang cuốn": [
+    "no",
+    "eggcake",
+    0.096
+   ],
+   "xe tăng": [
+    "no",
+    "eggcake",
+    0.081
+   ],
+   "máy bay chiến đấu": [
+    "no",
+    "antares",
+    0.096
+   ],
+   "đua thuyền chèo": [
+    "no",
+    "eggcake",
+    0.074
+   ],
+   "thi đấu kiếm": [
+    "no",
+    "eggcake",
+    0.092
+   ],
+   "nhảy sào": [
+    "no",
+    "falls",
+    0.09
+   ],
+   "trận bóng chày": [
+    "no",
+    "eggcake",
+    0.089
+   ],
+   "khúc côn cầu trên băng": [
+    "maybe",
+    "bridge",
+    0.109
+   ],
+   "sân chơi bowling": [
+    "no",
+    "eggcake",
+    0.1
+   ],
+   "chơi bi-a": [
+    "no",
+    "whale",
+    0.08
+   ],
+   "ván bài poker": [
+    "no",
+    "workout",
+    0.056
+   ],
+   "sushi": [
+    "no",
+    "eggcake",
+    0.083
+   ],
+   "lò nướng bánh mì": [
+    "sure",
+    "eggcake",
+    0.135
+   ],
+   "nghi lễ trà đạo": [
+    "no",
+    "eggcake",
+    0.102
+   ],
+   "làm móng tay": [
+    "maybe",
+    "eggcake",
+    0.11
+   ],
+   "ca phẫu thuật": [
+    "no",
+    "antares",
+    0.085
+   ],
+   "trẻ sơ sinh": [
+    "no",
+    "elephant",
+    0.082
+   ],
+   "lễ tốt nghiệp": [
+    "no",
+    "crossing",
+    0.06
+   ],
+   "diễu hành lễ hội hóa trang": [
+    "no",
+    "shibuya",
+    0.086
+   ],
+   "tháp eiffel": [
+    "no",
+    "whale",
+    0.088
+   ],
+   "nhà tuyết igloo": [
+    "no",
+    "snow",
+    0.096
+   ],
+   "lốc xoáy": [
+    "no",
+    "eggcake",
+    0.091
+   ],
+   "tia sét": [
+    "no",
+    "whale",
+    0.075
+   ],
+   "cầu vồng": [
+    "no",
+    "falls",
+    0.086
+   ],
+   "cồn cát": [
+    "no",
+    "eggcake",
+    0.1
+   ],
+   "ruộng bậc thang": [
+    "no",
+    "falls",
+    0.065
+   ],
+   "hoa anh đào": [
+    "no",
+    "eggcake",
+    0.082
+   ],
+   "hoa hướng dương": [
+    "no",
+    "eggcake",
+    0.071
+   ],
+   "đấu bò": [
+    "no",
+    "pottery",
+    0.085
+   ]
+  }
+ }
 }

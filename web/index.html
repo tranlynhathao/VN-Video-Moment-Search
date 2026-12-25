@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bàn soi phim: tìm khoảnh khắc trong video bằng tiếng Việt</title>
-<meta name="description" content="Gõ một câu mô tả, nhảy tới đúng đoạn trong video. Chạy hoàn toàn trong trình duyệt.">
+<title>The Light Table: find a moment in a video by describing it</title>
+<meta name="description" content="Describe a scene in a sentence and jump to it in the video. Runs entirely in your browser.">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="app.css">
@@ -12,20 +12,21 @@
 <body>
 <header>
   <div class="title">
-    <h1>Bàn soi phim</h1>
-    <p><span id="count">Kho video</span> trải hết trên bàn. Tả một cảnh bằng tiếng Việt, kính sẽ trượt tới đúng đoạn.</p>
+    <h1>The Light Table</h1>
+    <p><span id="count">Every video</span> laid out on the table. Describe a scene and the magnifier slides to it.</p>
   </div>
   <form id="form" role="search">
-    <input id="q" type="search" aria-label="Mô tả cảnh cần tìm" placeholder="tả cảnh bạn muốn tìm" autocomplete="off" spellcheck="false" required>
-    <button id="go" type="submit">Soi</button>
+    <input id="q" type="search" aria-label="Describe the scene to find" placeholder="describe a scene" autocomplete="off" spellcheck="false" required>
+    <button id="go" type="submit">Look</button>
   </form>
-  <div id="examples" aria-label="Câu mẫu"></div>
+  <div id="examples" aria-label="Sample sentences"></div>
 </header>
 <main>
   <p id="status" role="status"></p>
   <div id="wall">
     <svg id="marks" aria-hidden="true"></svg>
-    <ol id="results" aria-label="Các đoạn gần nhất"></ol>
+    <ol id="results" aria-label="Moments found"></ol>
+    <p id="absent" aria-hidden="true" hidden><b></b>not on this table</p>
     <div id="peek" aria-hidden="true"><i></i><b></b></div>
     <div id="loupe" hidden>
       <div class="ring">
@@ -33,12 +34,12 @@
           <div id="lens"></div>
           <video id="player" muted playsinline preload="metadata"></video>
         </div>
-        <canvas id="timeline" tabindex="0" role="slider" aria-label="Dải thời gian, chỗ đỏ là đoạn khớp. Bấm để nhảy tới, mũi tên để lùi hoặc tiến 5 giây."></canvas>
+        <canvas id="timeline" tabindex="0" role="slider" aria-label="Time line; the red part is the match. Click to jump, arrow keys move 5 seconds."></canvas>
         <div class="bar">
-          <button id="play" type="button" aria-label="Phát"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 3.5v13l10.5-6.5z"/><path class="i-pause" d="M5 4h3.6v12H5zM11.4 4H15v12h-3.6z"/></svg></button>
+          <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 3.5v13l10.5-6.5z"/><path class="i-pause" d="M5 4h3.6v12H5zM11.4 4H15v12h-3.6z"/></svg></button>
           <p><strong id="span"></strong><span id="title"></span></p>
-          <button id="prev" type="button" aria-label="Đoạn trước"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="line" d="M12.5 4 6.5 10l6 6"/></svg></button>
-          <button id="next" type="button" aria-label="Đoạn sau"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="line" d="m7.5 4 6 6-6 6"/></svg></button>
+          <button id="prev" type="button" aria-label="Previous moment"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="line" d="M12.5 4 6.5 10l6 6"/></svg></button>
+          <button id="next" type="button" aria-label="Next moment"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="line" d="m7.5 4 6 6-6 6"/></svg></button>
         </div>
       </div>
     </div>
@@ -46,34 +47,35 @@
 </main>
 <div class="notes">
   <section class="own">
-    <h2>Đặt phim của bạn lên bàn</h2>
-    <p>Trình duyệt lấy một khung mỗi 4 giây và đọc ngay trên máy; tệp không được gửi đi đâu. Lần đầu tải thêm khoảng 95 MB, video tối đa 10 phút.</p>
-    <p class="pick"><input id="own" type="file" accept="video/*"><label for="own">Chọn video từ máy</label></p>
+    <h2>Put your own film on the table</h2>
+    <p>The browser takes one frame every 4 seconds and reads it on your computer; the file is sent nowhere. The first time it downloads about 95 MB more. Videos up to 10 minutes.</p>
+    <p class="pick"><input id="own" type="file" accept="video/*"><label for="own">Choose a video</label></p>
     <p id="own-status" role="status"></p>
   </section>
   <section id="measured">
-    <h2>Soi 40 câu thì trúng mấy câu</h2>
+    <h2>What it finds, and what it refuses</h2>
     <div id="tally"></div>
-    <p>Một đoạn được tính là đúng khi phần chung với mốc thật bằng ít nhất nửa phần gộp của hai đoạn (IoU 0,5). Trong ngoặc là khoảng tin cậy 95%.</p>
+    <div class="scroll"><table id="t-scenes"></table></div>
+    <p>The questions and their answers were fixed before the model saw them, and scored once. They were made up for this test.</p>
+    <div class="scroll"><table id="t-site"></table></div>
+    <p>A moment counts as right when its overlap with the true one is at least half of the two put together (IoU 0.5). Ranges are 95% confidence intervals. <span id="n-site"></span></p>
     <div class="scroll"><table id="t-bench"></table></div>
     <p id="n-bench"></p>
-    <div class="scroll"><table id="t-site"></table></div>
-    <p id="n-site"></p>
   </section>
   <section>
-    <h2>Giới hạn</h2>
+    <h2>Limits</h2>
     <ul>
-      <li>Mô hình chỉ nhìn từng khung hình: không nghe tiếng, không hiểu thứ tự hành động.</li>
-      <li>Luôn có kết quả, kể cả khi không video nào có cảnh bạn tả.</li>
-      <li>Mỗi 4 giây mới có một khung, nên mốc giây lệch vài giây là bình thường.</li>
-      <li>Có hai câu mẫu ra sai ở hạng 1 và được giữ nguyên: “voi con nằm nghỉ” ra một đoạn đường phố, “tên lửa rời bệ phóng trong đêm” ra một vụ phóng lúc trời mờ, không phải vụ phóng ban đêm.</li>
+      <li>The model sees single frames: it hears no sound and does not follow the order of actions.</li>
+      <li id="l-shown"></li>
+      <li>There is one frame every 4 seconds, so times can be a few seconds off.</li>
+      <li>It is built for English. In Vietnamese the right video comes first much less often, and more scenes are refused.</li>
     </ul>
   </section>
   <section>
-    <h2>Nguồn video</h2>
-    <div class="scroll"><table class="credits"><thead><tr><th>Tệp trên Wikimedia Commons</th><th>Tác giả</th><th>Giấy phép</th><th>Đã sửa</th></tr></thead><tbody id="credits"></tbody></table></div>
+    <h2>Where the videos come from</h2>
+    <div class="scroll"><table class="credits"><thead><tr><th>File on Wikimedia Commons</th><th>Author</th><th>Licence</th><th>Changes</th></tr></thead><tbody id="credits"></tbody></table></div>
   </section>
-  <footer>Mô hình SigLIP 2 base (Google, Apache-2.0), bản ONNX của onnx-community, đã cắt bảng từ còn chữ Latin. Phông Archivo và Sedgwick Ave (OFL). <a href="https://github.com/tranlynhathao/VN-Video-Moment-Search">Mã nguồn và cách đo</a>.</footer>
+  <footer>Model: SigLIP 2 base (Google, Apache-2.0), ONNX version by onnx-community, its word table cut down to Latin script. Type: Archivo and Sedgwick Ave (OFL). <a href="https://github.com/tranlynhathao/VN-Video-Moment-Search">Source code and how it was measured</a>.</footer>
 </div>
 <script type="module" src="app.js"></script>
 <script type="module" src="lib/measured.js"></script>

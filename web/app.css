@@ -44,6 +44,7 @@ main { padding: 0 28px; }
 #marks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 #marks path { fill: none; stroke: var(--wax); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 0.42s var(--wait) cubic-bezier(0.5, 0, 0.3, 1) backwards; }
 #marks g[data-now] path { stroke-width: 5.5; }
+#marks g[data-guess] path { stroke-width: 3; stroke-dasharray: 0.022 0.03; animation-name: number; }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 #results { list-style: none; margin: 0; padding: 0; }
 #results li { position: absolute; top: 0; left: 0; z-index: 2; }
@@ -51,6 +52,12 @@ main { padding: 0 28px; }
   text-shadow: 0 0 3px var(--table), 0 0 3px var(--table), 0 0 3px var(--table), 0 0 5px var(--table); animation: number 0.2s var(--wait) backwards; }
 #results button:hover, #results button[aria-current="true"] { font-size: 40px; }
 @keyframes number { from { opacity: 0; } }
+
+/* A strip of paper tape with the answer, when no film shows the scene. */
+#absent { position: absolute; top: 86px; left: 50%; z-index: 3; max-width: calc(100% - 24px); margin: 0; padding: 0.25em 0.9em 0.35em; transform: translateX(-50%) rotate(-1.6deg); background: #fff; color: var(--wax);
+  font: 400 clamp(25px, 4vw, 54px)/1.25 "Sedgwick Ave", Archivo, cursive; text-align: center; text-wrap: balance; box-shadow: 0 12px 22px -10px #10202c99; pointer-events: none; animation: tape 0.36s 0.18s var(--out) backwards; }
+#absent b { display: block; font-size: 0.62em; font-weight: 400; color: var(--ink); overflow-wrap: anywhere; }
+@keyframes tape { from { opacity: 0; transform: translateX(-50%) translateY(-14px) rotate(-3.4deg); } }
 
 #peek { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 0.12s; }
 #peek.on { opacity: 1; }
@@ -98,7 +105,7 @@ main { padding: 0 28px; }
 #tally .film i::before { content: ""; display: block; height: 100%; background: #30363a; }
 #tally .film i.video::before { background: #ffd9ae; }
 #tally .film i.moment::before { background: #ffd9ae; box-shadow: inset 0 0 0 3px var(--wax); }
-#tally p { margin: 14px 0 0; font-size: 19px; line-height: 1.45; }
+#tally p { margin: 14px 0 30px; font-size: 19px; line-height: 1.45; }
 #tally b { font-weight: 800; }
 .scroll { overflow-x: auto; margin: 10px 0 14px; }
 table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
@@ -126,7 +133,7 @@ footer { font-size: 14px; color: var(--soft); max-width: 90ch; }
   #tally .film { grid-template-columns: repeat(10, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  body, #marks path, #results button { animation: none; }
+  body, #marks path, #results button, #absent { animation: none; }
   .ring, .glass, #loupe.landing { transition: none; }
   .strip > i { transition-delay: 0s !important; }
 }
