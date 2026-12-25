@@ -47,6 +47,7 @@ const measure = (page) =>
       return r.width > 0 && r.left >= box.left - 1 && r.right <= box.right + 1 && r.top >= box.top - 1 && r.bottom <= box.bottom + 1;
     };
     return {
+      strips: [...document.querySelectorAll(".strip")].filter((e) => e.checkVisibility() && seen(e)).length,
       width: document.documentElement.scrollWidth,
       height: document.documentElement.scrollHeight,
       sizes: [...new Set(written.map((e) => parseFloat(getComputedStyle(e).fontSize)))],
@@ -63,6 +64,7 @@ for (const [width, height] of [[1440, 900], [2560, 1355]]) {
       const got = await measure(page);
       assert.deepEqual([got.width, got.height], [width, height], state);
       assert.deepEqual(got.hidden, [], state);
+      if (state !== "accuracy") assert.ok(got.strips >= (width > 2000 ? 17 : 12), `${state}: ${got.strips} of 17 videos in view`);
       assert.ok(got.sizes.length <= 5 && Math.max(...got.sizes) <= 20, `${state}: ${got.sizes}`);
     }
     await page.close();
